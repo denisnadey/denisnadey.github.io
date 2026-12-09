@@ -10,7 +10,7 @@ workerUrl.searchParams.set("static-export", `${Date.now()}`);
 const { default: worker } = await import(workerUrl.href);
 const env = { ASSETS: { fetch: async () => new Response("Not found", { status: 404 }) } };
 const ctx = { waitUntil() {}, passThroughOnException() {} };
-const locales = ["en", "ru", "de", "fr", "es", "it", "pl", "pt", "ka", "ar"];
+const locales = ["en", "ru", "de", "fr", "es", "it", "pl", "pt", "lv", "ka", "ar"];
 const siteUrl = "https://denisnadey.com";
 
 // vinext streams metadata into <body> for browsers and renders it blocking inside <head> for HTML-limited bots.

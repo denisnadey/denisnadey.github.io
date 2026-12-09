@@ -8,7 +8,7 @@ const { default: worker } = await import(workerUrl.href);
 const env = { ASSETS: { fetch: async () => new Response("Not found", { status: 404 }) } };
 const ctx = { waitUntil() {}, passThroughOnException() {} };
 
-const locales = ["en", "ru", "de", "fr", "es", "it", "pl", "pt", "ka", "ar"];
+const locales = ["en", "ru", "de", "fr", "es", "it", "pl", "pt", "lv", "ka", "ar"];
 const postSlugs = await listPostSlugs();
 const linkedinPosts = ["figma-motion-to-flutter", "figma-motion-flutter-shorter-pipeline", "my-own-corner-of-the-internet", "woff2-for-flutter", "full-svg-flutter-scripts-svgator", "next-chapter"];
 const pages = ["", "/work", "/open-source", "/services", "/experience", "/about", "/contact", "/docs", "/blog", ...postSlugs.map((slug) => `/blog/${slug}`)];
@@ -69,7 +69,7 @@ test("renders every required locale and public page with canonical links and no 
       assert.equal((html.match(/<h1\b/gi) ?? []).length, 1, `${path} should have one H1`);
       assert.match(html, new RegExp(`rel="canonical" href="https://denisnadey\\.com${path.replace(/\//g, "\\/")}"`), `${path} canonical must match the served URL`);
       assert.match(html, /<meta property="og:image" content="https:\/\/denisnadey\.com\/og-image\.jpg"/, `${path} must carry a share image`);
-      assert.match(html, /<title>[^<]*Nadey|<title>[^<]*Надей|<title>[^<]*Надея|<title>[^<]*Надеем|<title>[^<]*ნადეი|<title>[^<]*نادي/, `${path} title must carry the brand`);
+      assert.match(html, /<title>[^<]*Nadey|<title>[^<]*Nadej|<title>[^<]*Надей|<title>[^<]*Надея|<title>[^<]*Надеем|<title>[^<]*ნადეი|<title>[^<]*نادي/, `${path} title must carry the brand`);
       const bare = html.match(bareInternalLink);
       assert.equal(bare, null, `${path} has an internal link without trailing slash: ${bare?.[0]}`);
       assert.equal((html.match(/<link rel="alternate" href="[^"]+" hreflang="/g) ?? []).length, locales.length + 1, `${path} must list every locale plus x-default`);
@@ -167,6 +167,18 @@ test("renders Arabic as RTL and Georgian as LTR", async () => {
   const georgian = await (await render("/ka/")).text();
   assert.match(georgian, /<html[^>]+lang="ka"[^>]+dir="ltr"/i);
   assert.match(georgian, /hreflang="ar"/i);
+});
+
+test("renders Latvian with its own Open Graph locale, hreflang, and native dates", async () => {
+  const home = await (await render("/lv/")).text();
+  assert.match(home, /<html[^>]+lang="lv"[^>]+dir="ltr"/i);
+  assert.match(home, /property="og:locale" content="lv_LV"/i);
+  assert.match(home, /<link rel="alternate" href="https:\/\/denisnadey\.com\/lv\/" hreflang="lv"/i);
+  // Headings need the precomposed ā ē ī ū from Newsreader's Latin Extended-A file (see globals.css).
+  assert.match(home, /rel="preload" href="\/fonts\/newsreader-latin-ext-400\.woff2"/);
+  assert.match(home, /rel="preload" href="\/fonts\/newsreader-latin-ext-400-italic\.woff2"/);
+  const post = await (await render("/lv/blog/full-svg-flutter-1-5/")).text();
+  assert.match(post, /2026\. gada 7\. oktobris/, "Latvian posts use the Latvian long date format");
 });
 
 test("returns a useful not-found response with links to every language", async () => {

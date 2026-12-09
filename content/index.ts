@@ -2,6 +2,7 @@ import { de } from "./de";
 import { en } from "./en";
 import { fr } from "./fr";
 import { ka } from "./ka";
+import { lv } from "./lv";
 import { ru } from "./ru";
 import { ar } from "./ar";
 import esData from "./es.json";
@@ -20,6 +21,7 @@ const baseCopyByLocale: Record<Locale, SiteCopy> = {
   it: itData as SiteCopy,
   pl: plData as SiteCopy,
   pt: ptData as SiteCopy,
+  lv,
   ka,
   ar,
 };

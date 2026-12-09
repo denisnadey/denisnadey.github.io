@@ -36,10 +36,10 @@ npm test
 
 ## Content and internationalization
 
-Required locales are `en`, `ru`, `de`, `fr`, `es`, `it`, `pl`, `pt`, `ka`, and `ar`. Public routes live under a locale prefix and preserve the current page in the language switcher. Arabic renders right-to-left; Georgian and the other locales render left-to-right. The package documentation hub is available at `/{locale}/docs`.
+Required locales are `en`, `ru`, `de`, `fr`, `es`, `it`, `pl`, `pt`, `lv`, `ka`, and `ar`. Public routes live under a locale prefix and preserve the current page in the language switcher. Arabic renders right-to-left; Georgian, Latvian, and the other locales render left-to-right. The package documentation hub is available at `/{locale}/docs`.
 
 - Hand-edited canonical content: `content/en.ts`
-- Hand-written Russian, German, French, Georgian, and Arabic: `content/ru.ts`, `content/de.ts`, `content/fr.ts`, `content/ka.ts`, `content/ar.ts`
+- Hand-written Russian, German, French, Latvian, Georgian, and Arabic: `content/ru.ts`, `content/de.ts`, `content/fr.ts`, `content/lv.ts`, `content/ka.ts`, `content/ar.ts`
 - Hand-written Spanish, Italian, Polish, and Portuguese dictionaries: `content/*.json`
 - Shared URLs: `content/shared.ts`
 - Current Web/Mobile/AI positioning: `content/positioning.ts`
@@ -57,7 +57,7 @@ The blog lives at `/{locale}/blog/`, with one page per post at `/{locale}/blog/{
 
 To add a post, register it in `content/blog/index.ts`, write `en.md`, translate it into every locale, and run `npm run check:blog`. The checker requires every locale, a `description` of 160 characters or fewer, and the same block structure as English: identical code blocks, the same link targets and inline code, and no untranslated paragraphs. The Markdown dialect supports paragraphs (a single newline is a line break, as on LinkedIn), `##`/`###` headings, lists, quotes, rules, code fences, and ```` ```flow ```` step diagrams; links may target `post:{slug}` or `page:{page}` to stay inside the reader's locale. Underscores never mean emphasis, so package names like `full_svg_flutter` are safe.
 
-Every locale is written by hand as native copy, not machine-translated. `content/positioning.ts` overrides the hero, SEO, work/services/about/contact intros, and final CTA of each base dictionary at render time, so keep those fields identical in both places. Conventions shared by all locales: the site speaks about Denis in the third person; company names, product names, package names, job titles (Engineering Manager, Flutter Team Lead, Senior Flutter Developer), `42 Paris`, `School 21`, and programming technologies stay in English; the hero `titleLead` ends with a space because it is concatenated directly with `titleEmphasis`. When changing the English structure, update every locale and run the i18n test.
+Every locale is written by hand as native copy, not machine-translated. `content/positioning.ts` overrides the hero, SEO, work/services/about/contact intros, and final CTA of each base dictionary at render time, so keep those fields identical in both places. Conventions shared by all locales: the site speaks about Denis in the third person; company names, product names, package names, job titles (Engineering Manager, Flutter Team Lead, Senior Flutter Developer), `42 Paris`, `School 21`, and programming technologies stay in English; the hero `titleLead` ends with a space because it is concatenated directly with `titleEmphasis`. Latvian running text uses the Latvianized, declined name (Deniss Nadejs, Denisa Nadeja, ar Denisu Nadeju), as Latvian grammar requires; `brandTitle()` recognises those forms, so titles that contain the name do not get the brand appended twice. Latvian serif text takes ā ē ī ū from Newsreader's Latin Extended-A files in `public/fonts/`: Chrome otherwise composes them from the basic Latin subset, which leaves a dot on ī and misplaces capital macrons (see the comment in `app/globals.css`). If the serif font changes, replace those files or drop the rule. When changing the English structure, update every locale and run the i18n test.
 
 ## Contact form
 

@@ -1,0 +1,21 @@
+{
+  "navLabel": "Blogs",
+  "title": "Piezīmes no prakses: Flutter, atvērtais kods un komandas.",
+  "intro": "Denisa Nadeja raksti, pakotņu laidienu piezīmes un ieraksti par Flutter, animētu SVG, atvērtā koda izpildvidēm un inženieru komandu vadību. Ierakstiem, kas pirmoreiz publicēti vietnē LinkedIn, pievienota saite uz oriģinālu.",
+  "seoTitle": "Blogs: Flutter, atvērtais kods un inženieru komandu vadība",
+  "description": "Denisa Nadeja raksti, laidienu piezīmes un ieraksti par Flutter, animētu SVG, atvērtā koda pakotnēm un inženieru komandu vadību – vienpadsmit valodās.",
+  "kinds": {
+    "article": "Raksts",
+    "post": "Ieraksts"
+  },
+  "readingTime": "{minutes} min lasīšanai",
+  "originallyPublished": "Pirmoreiz publicēts vietnē LinkedIn",
+  "readOriginal": "Lasīt vietnē LinkedIn",
+  "translatedFrom": "Tulkots no angļu valodas",
+  "allPosts": "Visi ieraksti",
+  "tagsLabel": "Tēmas",
+  "latestLabel": "Publikācijas",
+  "latestTitle": "Jaunākais blogā.",
+  "latestIntro": "Pakotņu laidienu piezīmes, to pamatā esošās idejas un ieraksti par to, kā veidot Flutter produktus un komandas.",
+  "viewAll": "Lasīt blogu"
+}

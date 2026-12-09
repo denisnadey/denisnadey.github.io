@@ -47,6 +47,8 @@ export default async function LocaleLayout({ children, params }: { children: Rea
     <html lang={locale} dir={locale === "ar" ? "rtl" : "ltr"} suppressHydrationWarning>
       <head>
         <meta httpEquiv="Content-Security-Policy" content={contentSecurityPolicy} />
+        {/* Latvian headings take ā ē ī ū from this file (see globals.css); the italic one is preloaded by the home page, the only page that sets serif italic. */}
+        {locale === "lv" ? <link rel="preload" href="/fonts/newsreader-latin-ext-400.woff2" as="font" type="font/woff2" crossOrigin="" /> : null}
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body className={`${sans.variable} ${serif.variable} ${mono.variable}`}>{children}</body>

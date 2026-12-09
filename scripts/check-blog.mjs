@@ -8,7 +8,7 @@ import { readdir, readFile } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
 import { parseBlocks, parseFrontmatter, plainText } from "../content/blog/markdown.mjs";
 
-export const blogLocales = ["en", "ru", "de", "fr", "es", "it", "pl", "pt", "ka", "ar"];
+export const blogLocales = ["en", "ru", "de", "fr", "es", "it", "pl", "pt", "lv", "ka", "ar"];
 const blogRoot = new URL("../content/blog/", import.meta.url);
 const maxDescription = 160;
 

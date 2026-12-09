@@ -31,5 +31,5 @@ export default async function LocalizedHome({ params }: { params: Promise<{ loca
     dateModified: contentUpdatedAt,
     mainEntity: { "@id": personId },
   };
-  return <><a className="skip-link" href="#content">{copy.common.skip}</a><div className="site-shell"><SiteHeader locale={locale} /><main id="content"><HomePage locale={locale} /></main><SiteFooter locale={locale} /></div><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd([websiteSchema(), personSchema(locale), profilePage]) }} /></>;
+  return <>{locale === "lv" ? <link rel="preload" href="/fonts/newsreader-latin-ext-400-italic.woff2" as="font" type="font/woff2" crossOrigin="" /> : null}<a className="skip-link" href="#content">{copy.common.skip}</a><div className="site-shell"><SiteHeader locale={locale} /><main id="content"><HomePage locale={locale} /></main><SiteFooter locale={locale} /></div><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd([websiteSchema(), personSchema(locale), profilePage]) }} /></>;
 }

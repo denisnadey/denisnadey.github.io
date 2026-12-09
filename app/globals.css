@@ -5,6 +5,10 @@
 * { box-sizing:border-box; }
 html { scroll-behavior:smooth; background:var(--paper); }
 body { min-width:320px; margin:0; background:var(--paper); color:var(--ink); font:400 16px/1.65 var(--font-sans),Arial,sans-serif; text-rendering:optimizeLegibility; -webkit-font-smoothing:antialiased; }
+/* Chrome draws ā ē ī ū from Newsreader's basic Latin subset by decomposing them into a letter plus U+0304: the subset lists that mark but cannot position it, so ī keeps its dot and capital macrons drift. Listing the Latin Extended-A file of the same font as its own family first makes Chrome use the precomposed glyphs. */
+@font-face { font-family:"Newsreader Latin Ext"; font-style:normal; font-weight:400; font-display:swap; src:url("/fonts/newsreader-latin-ext-400.woff2") format("woff2"); unicode-range:U+0100-017F; }
+@font-face { font-family:"Newsreader Latin Ext"; font-style:italic; font-weight:400; font-display:swap; src:url("/fonts/newsreader-latin-ext-400-italic.woff2") format("woff2"); unicode-range:U+0100-017F; }
+html[lang="lv"] body { --font-serif:"Newsreader Latin Ext",Newsreader,"Newsreader Fallback"; }
 html[lang="ka"] body { font-family:"Noto Sans Georgian","DejaVu Sans",var(--font-sans),sans-serif; }
 html[lang="ar"] body { font-family:"Noto Sans Arabic","Geeza Pro",Tahoma,var(--font-sans),sans-serif; line-height:1.8; }
 html[lang="ka"] h1,html[lang="ka"] h2,html[lang="ka"] h3 { font-family:"Noto Serif Georgian","Sylfaen",system-ui,sans-serif; letter-spacing:-.025em; }
@@ -249,6 +253,11 @@ pre,code { text-align:left; }
   html[lang="ka"] .desktop-nav { display:none; }
   html[lang="ka"] .mobile-menu { display:block; }
   html[lang="ka"] .site-header { grid-template-columns:1fr auto; }
+}
+@media(max-width:1400px) {
+  html[lang="lv"] .desktop-nav { display:none; }
+  html[lang="lv"] .mobile-menu { display:block; }
+  html[lang="lv"] .site-header { grid-template-columns:1fr auto; }
 }
 @media(max-width:1000px) {
   .header-contact { display:none; }

@@ -24,7 +24,7 @@ export function absoluteUrl(path: string): string {
   return `${siteUrl}${path}`;
 }
 
-const personNameForms = /nadey|надей|надея|надеем|ნადეი|نادي/i;
+const personNameForms = /nadey|nadej|надей|надея|надеем|ნადეი|نادي/i;
 
 /** Append the brand to a page title unless the title already contains the name in any script. */
 export function brandTitle(title: string): string {
@@ -40,6 +40,7 @@ export const ogLocales: Record<string, string> = {
   it: "it_IT",
   pl: "pl_PL",
   pt: "pt_BR",
+  lv: "lv_LV",
   ka: "ka_GE",
   ar: "ar_AR",
 };
