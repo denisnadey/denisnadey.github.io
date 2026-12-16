@@ -32,7 +32,7 @@ npm run typecheck
 npm test
 ```
 
-`npm test` creates the production bundle and checks representative localized pages, route-specific metadata, structured data, the blog and its feeds, the 404 response, and locale content parity, including `npm run check:blog`.
+`npm test` creates the production bundle and checks representative localized pages, route-specific metadata, structured data, the blog and its feeds, the full_svg_flutter section, the 404 response, and locale content parity, including `npm run check:blog` and `npm run check:fsf`.
 
 ## Content and internationalization
 
@@ -46,6 +46,18 @@ Required locales are `en`, `ru`, `de`, `fr`, `es`, `it`, `pl`, `pt`, `lv`, `ka`,
 - Localized runtime documentation: `content/docs.ts`
 - Schema and route lists: `content/types.ts`
 
+### full_svg_flutter section
+
+The package has its own section at `/{locale}/full-svg-flutter/`: a hub page with a live, controllable SVG scene, feature demos, a comparison table, release history, and an FAQ, plus guides at `/{locale}/full-svg-flutter/{guide}/` that cover usage and the engine's internals with live SVG illustrations.
+
+- Guide registry, pub.dev snapshot, and release history: `content/fsf/index.ts`. Refresh `fsfSnapshot` and `fsfReleases` by hand from the pub.dev API when a release ships.
+- Guide text: `content/fsf/guides/{slug}/{locale}.md`, English first. Front matter needs `title`, `nav` (sidebar label), and a `description` of 160 characters or fewer.
+- Hub and section UI strings: `content/fsf/ui/{locale}.json`.
+- Illustrations: `components/fsf/figures.tsx`, `components/fsf/figures-render.tsx`, `components/fsf/mini-demos.tsx`, and the hub scene in `components/fsf/showreel.tsx`. A guide places one with a ```` ```figure-<name> ```` fence whose text is the caption. Morph shapes in `components/fsf/geometry.ts` are generated so every shape in a set has the same commands.
+- Live SVGs carry `data-live`; `components/fsf/live-svg.tsx` pauses them off screen and for reduced motion.
+- `npm run check:fsf` checks every locale against English: block structure, code, links, figures, tables, pinned heading anchors (`## Title {#anchor}`), description length, and the UI dictionary keys and placeholders. Technical claims in the guides follow the package source at the version named in `fsfSnapshot`; check them against the code before changing them.
+- The section's share image is `public/og-full-svg-flutter.jpg`, a still of the hub scene. `public/llms.txt` lists the section for AI search tools.
+
 ### Blog
 
 The blog lives at `/{locale}/blog/`, with one page per post at `/{locale}/blog/{slug}/` and an RSS feed at `/{locale}/blog/feed.xml`. Posts that started on LinkedIn link back to the original and declare it as `sameAs`; translations declare the English page as `translationOfWork`.
@@ -55,7 +67,7 @@ The blog lives at `/{locale}/blog/`, with one page per post at `/{locale}/blog/{
 - Blog interface strings: `content/blog/ui/{locale}.json`
 - Markdown dialect, shared by the renderer, the checker, and the tests: `content/blog/markdown.mjs`
 
-To add a post, register it in `content/blog/index.ts`, write `en.md`, translate it into every locale, and run `npm run check:blog`. The checker requires every locale, a `description` of 160 characters or fewer, and the same block structure as English: identical code blocks, the same link targets and inline code, and no untranslated paragraphs. The Markdown dialect supports paragraphs (a single newline is a line break, as on LinkedIn), `##`/`###` headings, lists, quotes, rules, code fences, and ```` ```flow ```` step diagrams; links may target `post:{slug}` or `page:{page}` to stay inside the reader's locale. Underscores never mean emphasis, so package names like `full_svg_flutter` are safe.
+To add a post, register it in `content/blog/index.ts`, write `en.md`, translate it into every locale, and run `npm run check:blog`. The checker requires every locale, a `description` of 160 characters or fewer, and the same block structure as English: identical code blocks, the same link targets and inline code, and no untranslated paragraphs. The Markdown dialect supports paragraphs (a single newline is a line break, as on LinkedIn), `##`/`###` headings with optional pinned anchors (`{#anchor}`), lists, quotes, rules, code fences, `| a | b |` tables, ```` ```flow ```` step diagrams, and ```` ```figure-<name> ```` illustrations; links may target `post:{slug}`, `guide:{slug}`, or `page:{page}` to stay inside the reader's locale. Underscores never mean emphasis, so package names like `full_svg_flutter` are safe.
 
 Every locale is written by hand as native copy, not machine-translated. `content/positioning.ts` overrides the hero, SEO, work/services/about/contact intros, and final CTA of each base dictionary at render time, so keep those fields identical in both places. Conventions shared by all locales: the site speaks about Denis in the third person; company names, product names, package names, job titles (Engineering Manager, Flutter Team Lead, Senior Flutter Developer), `42 Paris`, `School 21`, and programming technologies stay in English; the hero `titleLead` ends with a space because it is concatenated directly with `titleEmphasis`. Latvian running text uses the Latvianized, declined name (Deniss Nadejs, Denisa Nadeja, ar Denisu Nadeju), as Latvian grammar requires; `brandTitle()` recognises those forms, so titles that contain the name do not get the brand appended twice. Latvian serif text takes ā ē ī ū from Newsreader's Latin Extended-A files in `public/fonts/`: Chrome otherwise composes them from the basic Latin subset, which leaves a dot on ī and misplaces capital macrons (see the comment in `app/globals.css`). If the serif font changes, replace those files or drop the rule. When changing the English structure, update every locale and run the i18n test.
 
@@ -67,7 +79,7 @@ No form data is uploaded, stored, or tracked. If a server-side delivery provider
 
 ## SEO
 
-The site includes localized titles with the brand appended (`… · Denis Nadey`), descriptions, canonicals, hreflang plus `x-default` in both the HTML and the sitemap, correct HTML language attributes, a share image on every page, robots rules, a web manifest with PNG and maskable icons, Open Graph/X metadata, and a JSON-LD graph: `WebSite`, `Person`, `ProfilePage`, `WebPage`/`AboutPage`/`ContactPage`, `CollectionPage`, `Blog`, `BlogPosting`, `BreadcrumbList`, and `SoftwareSourceCode`. Shared helpers live in `app/seo.ts` and `content/shared.ts`.
+The site includes localized titles with the brand appended (`… · Denis Nadey`), descriptions, canonicals, hreflang plus `x-default` in both the HTML and the sitemap, correct HTML language attributes, a share image on every page, robots rules, a web manifest with PNG and maskable icons, Open Graph/X metadata, and a JSON-LD graph: `WebSite`, `Person`, `ProfilePage`, `WebPage`/`AboutPage`/`ContactPage`, `CollectionPage`, `Blog`, `BlogPosting`, `TechArticle`, `FAQPage`, `BreadcrumbList`, and `SoftwareSourceCode`. Shared helpers live in `app/seo.ts` and `content/shared.ts`.
 
 Conventions that keep this working:
 

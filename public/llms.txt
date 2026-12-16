@@ -1,0 +1,34 @@
+# Denis Nadey
+
+> Engineering Manager and hands-on web, mobile, and AI product engineer based in Tbilisi. Creator and maintainer of full_svg_flutter, an animated SVG renderer for Flutter, and of the Flutter packages quickjs_engine and woff2. The site is available in 11 languages; English pages are listed here.
+
+## full_svg_flutter: animated SVG for Flutter
+
+full_svg_flutter renders SVG inside Flutter as SVG: SMIL and CSS @keyframes animation, path morphing, motion paths, the SVG filter primitives, masks, rich text, and SVGator JavaScript exports through a bundled QuickJS engine. It keeps a flutter_svg-compatible SvgPicture API, adds FSvgPicture and AnimatedSvgController for playback control, and runs on Android, iOS, macOS, Windows, Linux, and the web. MIT license.
+
+- [Overview](https://denisnadey.com/en/full-svg-flutter/): features, comparison with flutter_svg, Lottie, Rive, and WebView, release history, FAQ
+- [Getting started](https://denisnadey.com/en/full-svg-flutter/getting-started/): install, widgets, loading, sizing, colors, accessibility, platforms
+- [Animation and playback](https://denisnadey.com/en/full-svg-flutter/animation/): SMIL, CSS keyframes, AnimatedSvgController, views, reduced motion
+- [Migrate from flutter_svg](https://denisnadey.com/en/full-svg-flutter/migrate-from-flutter-svg/): dependency, imports, API compatibility
+- [SVGator and JavaScript](https://denisnadey.com/en/full-svg-flutter/svgator-and-javascript/): export modes, the QuickJS bridge, security, troubleshooting
+- [DevTools inspector](https://denisnadey.com/en/full-svg-flutter/devtools-inspector/): the FullSVG extension for Flutter DevTools
+- [How it works](https://denisnadey.com/en/full-svg-flutter/how-it-works/): the engine pipeline from bytes to pixels
+- [Animation engine](https://denisnadey.com/en/full-svg-flutter/animation-engine/): SMIL timing, calcMode, keySplines, path morphing, motion paths
+- [Filters, masks and text](https://denisnadey.com/en/full-svg-flutter/filters-masks-and-text/): filter graphs, GPU and CPU work, masks, text on a path
+- [Compare approaches](https://denisnadey.com/en/full-svg-flutter/vs-flutter-svg-lottie-rive/): full_svg_flutter vs flutter_svg, Lottie, Rive, WebView
+
+## Packages
+
+- [full_svg_flutter on pub.dev](https://pub.dev/packages/full_svg_flutter)
+- [quickjs_engine on pub.dev](https://pub.dev/packages/quickjs_engine): QuickJS-NG for Flutter on Android, iOS, macOS, Linux, and Windows
+- [woff2 on pub.dev](https://pub.dev/packages/woff2): WOFF and WOFF2 font decoding for Flutter's FontLoader
+- [Source on GitHub](https://github.com/denisnadey/flutter_full_svg_support)
+- [Package documentation hub](https://denisnadey.com/en/docs/)
+
+## About Denis Nadey
+
+- [Home](https://denisnadey.com/en/)
+- [Selected work](https://denisnadey.com/en/work/)
+- [Experience](https://denisnadey.com/en/experience/)
+- [Blog](https://denisnadey.com/en/blog/): release notes and articles on Flutter and animated SVG
+- [Contact](https://denisnadey.com/en/contact/)

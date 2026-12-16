@@ -1,5 +1,6 @@
 import { getDocsCopy } from "@/content/docs";
 import { getCopy, type Locale } from "@/content";
+import { getFsfCopy, guidePath } from "@/content/fsf";
 import { ExternalLink, FinalCta, PageIntro } from "./site-shell";
 
 export function DocsPage({ locale }: { locale: Locale }) {
@@ -28,7 +29,7 @@ export function DocsPage({ locale }: { locale: Locale }) {
         </div>
         <section className="api-map"><p className="section-label">{docs.labels.api}</p><dl>{pkg.api.map((symbol, apiIndex) => <div key={symbol}><dt><code>{symbol}</code></dt><dd>{pkg.apiDescriptions[apiIndex]}</dd></div>)}</dl></section>
         <section className="doc-limits"><p className="section-label">{docs.labels.limits}</p><ul>{pkg.limits.map((item) => <li key={item}>{item}</li>)}</ul></section>
-        <footer className="doc-actions"><ExternalLink label={external} className="button primary" href={pkg.pubUrl}>{docs.labels.pub}<span aria-hidden="true">↗</span></ExternalLink><ExternalLink label={external} className="button line" href={pkg.sourceUrl}>{docs.labels.source}<span aria-hidden="true">↗</span></ExternalLink></footer>
+        <footer className="doc-actions">{pkg.slug === "full-svg-flutter" ? <a className="button primary" href={guidePath(locale)}>{getFsfCopy(locale).cta.docs}<span aria-hidden="true">→</span></a> : null}<ExternalLink label={external} className={pkg.slug === "full-svg-flutter" ? "button line" : "button primary"} href={pkg.pubUrl}>{docs.labels.pub}<span aria-hidden="true">↗</span></ExternalLink><ExternalLink label={external} className="button line" href={pkg.sourceUrl}>{docs.labels.source}<span aria-hidden="true">↗</span></ExternalLink></footer>
       </article>)}
     </div>
     <FinalCta locale={locale} />

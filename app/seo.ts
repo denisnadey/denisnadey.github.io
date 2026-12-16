@@ -3,7 +3,7 @@ import { getCopy, locales, type Locale, type PageSlug } from "@/content";
 import { contentUpdatedAt } from "@/content/build-info";
 import { absoluteUrl, brandTitle, links, ogImage, ogLocales, personSameAs, routePath, siteName, siteUrl } from "@/content/shared";
 
-export type RouteSegment = PageSlug | "docs" | "blog" | `blog/${string}` | undefined;
+export type RouteSegment = PageSlug | "docs" | "blog" | `blog/${string}` | "full-svg-flutter" | `full-svg-flutter/${string}` | undefined;
 
 /** hreflang map; `available` narrows it for content that does not exist in every locale. */
 export function languageAlternates(page?: RouteSegment, available: readonly Locale[] = locales): Record<string, string> {
@@ -19,6 +19,8 @@ type MetadataExtras = {
   modifiedTime?: string;
   /** Blog pages advertise the locale's RSS feed. */
   feed?: string;
+  /** Share image other than the site default. */
+  image?: { url: string; width: number; height: number; type: string; alt: string };
 };
 
 /** Shared metadata for every public page: brand in the title, one canonical form, hreflang, Open Graph, and Twitter cards. */
@@ -26,12 +28,13 @@ export function pageMetadata(locale: Locale, page: RouteSegment, meta: { title: 
   const path = routePath(locale, page);
   const title = brandTitle(meta.title);
   const article = type === "article" ? { publishedTime: extras.publishedTime, modifiedTime: extras.modifiedTime ?? extras.publishedTime, authors: [absoluteUrl(routePath(locale))] } : {};
+  const image = extras.image ?? ogImage;
   return {
     title,
     description: meta.description,
     alternates: { canonical: path, languages: languageAlternates(page, extras.available), ...(extras.feed ? { types: { "application/rss+xml": extras.feed } } : {}) },
-    openGraph: { type, title, description: meta.description, url: path, siteName, locale: ogLocales[locale], images: [ogImage], ...article },
-    twitter: { card: "summary_large_image", title, description: meta.description, images: [ogImage] },
+    openGraph: { type, title, description: meta.description, url: path, siteName, locale: ogLocales[locale], images: [image], ...article },
+    twitter: { card: "summary_large_image", title, description: meta.description, images: [image] },
     robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 } },
   };
 }

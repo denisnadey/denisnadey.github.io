@@ -25,6 +25,7 @@ Every public page exists under each required locale: `en`, `ru`, `de`, `fr`, `es
 - `/{locale}/work` - attributable case studies framed around context, responsibility, constraints, approach, and outcome.
 - `/{locale}/open-source` - full_svg_flutter technical authority page and the relationship between the three runtime packages.
 - `/{locale}/docs` - on-site documentation hub for full_svg_flutter, woff2, and quickjs_engine with install, quick start, architecture, API map, production guidance, and source links.
+- `/{locale}/full-svg-flutter` - the package's own section: hub with a live SVG scene and controller, feature demos, comparison, release history, FAQ, and author block; guides for getting started, animation and playback, migration from flutter_svg, SVGator and JavaScript, the DevTools inspector, and three engine deep dives (pipeline, animation engine, filters/masks/text), plus a comparison with flutter_svg, Lottie, Rive, and WebView.
 - `/{locale}/services` - client problems, engagement shapes, deliverables, and boundaries.
 - `/{locale}/experience` - career progression and selected technical scope.
 - `/{locale}/about` - concise professional story, current location/availability, and working principles.
@@ -68,7 +69,9 @@ Each service explains trigger conditions, what Denis does, and a realistic engag
 | --- | --- | --- |
 | Home | Engineering Manager web mobile AI | hands-on product engineer, technical leader |
 | Work | web and mobile engineering case studies | regulated mobile delivery, product engineering |
-| Open source | animated SVG Flutter | SMIL Flutter, SVGator Flutter, flutter_svg migration |
+| Open source | Denis Nadey open source | Flutter packages, runtime packages |
+| full_svg_flutter hub | animated SVG Flutter, full_svg_flutter | Flutter SVG animation, SMIL Flutter, flutter_svg alternative, Lottie alternative |
+| full_svg_flutter guides | per guide: getting started, Flutter SVG animation, flutter_svg migration, SVGator Flutter, Flutter DevTools SVG | SVG renderer architecture, SMIL timing, path morphing, SVG filters Flutter, Lottie vs SVG |
 | Services | Flutter consultant | mobile architecture consultant, Flutter modernization |
 | Experience | Engineering Manager portfolio | Mobile Engineering Manager, Lead Flutter Engineer |
 | About | Denis Nadey | mobile engineering leadership biography |
