@@ -1,0 +1,363 @@
+{
+  "navLabel": "full_svg_flutter",
+  "seo": {
+    "title": "full_svg_flutter: SVG animado no Flutter (SMIL, CSS, filtros)",
+    "description": "Renderize SVG animado no Flutter como SVG: SMIL, CSS @keyframes, path morphing, 17 filtros, SVGator JS. API compatível com flutter_svg, docs e análise do motor."
+  },
+  "hero": {
+    "label": "Pacote Flutter · open source · MIT",
+    "titleLead": "SVG animado no Flutter, ",
+    "titleEmphasis": "renderizado como SVG.",
+    "intro": "O full_svg_flutter é um motor SVG autônomo para o Flutter. Ele reproduz animações SMIL e CSS, faz morphing de paths, roda todas as 17 primitivas de filtro, monta o layout de texto rico e até executa exportações JavaScript do SVGator, direto do arquivo .svg. Sem conversão para Lottie ou Rive, sem GIFs, sem WebView.",
+    "byline": "Criado e mantido por Denis Nadey",
+    "start": "Começar",
+    "pub": "Ver no pub.dev",
+    "github": "Código no GitHub",
+    "installLabel": "Instalação",
+    "copy": "Copiar",
+    "copied": "Copiado"
+  },
+  "demo": {
+    "label": "SVG ao vivo · um arquivo",
+    "caption": "Um único arquivo SVG, animado agora mesmo pelo seu navegador com SMIL, CSS @keyframes, um motion path, uma máscara, um filtro de blur e textPath: os mesmos recursos que o full_svg_flutter reproduz dentro do Flutter. Os botões abaixo espelham a API do controller do pacote.",
+    "play": "Reproduzir",
+    "pause": "Pausar",
+    "restart": "Reiniciar",
+    "reverse": "Inverter",
+    "forward": "Para frente",
+    "speed": "Velocidade",
+    "seek": "Posição na linha do tempo",
+    "xray": "Raio X",
+    "xrayHint": "Mostra o que anima cada parte",
+    "apiLabel": "A mesma chamada no Flutter",
+    "reducedMotion": "A animação está pausada porque o seu sistema pede movimento reduzido. Pressione Reproduzir para iniciá-la."
+  },
+  "stats": {
+    "label": "Snapshot do pub.dev · {date}",
+    "version": "release atual",
+    "points": "pub points de {max} possíveis",
+    "downloads": "downloads nos últimos 30 dias",
+    "releases": "releases desde {date}",
+    "platforms": "plataformas, do Android à web"
+  },
+  "features": {
+    "label": "O que ele renderiza",
+    "title": "Se anima no navegador, pode animar no Flutter.",
+    "intro": "SVG é um formato de runtime, não só de ícones. O full_svg_flutter implementa as partes do formato de que os assets reais de produto dependem.",
+    "items": [
+      {
+        "code": "<animate> · <set>",
+        "title": "Animação SMIL",
+        "body": "animate, animateTransform, animateMotion e set, com início por syncbase e por evento, repetições, freeze, keyTimes, keySplines e todos os valores de calcMode."
+      },
+      {
+        "code": "@keyframes",
+        "title": "Animação CSS",
+        "body": "@keyframes com easing por keyframe e steps(), as propriedades animation-*, transformações, var() e calc(), inclusive regras dentro de @media (prefers-reduced-motion)."
+      },
+      {
+        "code": "d → d′",
+        "title": "Path morphing",
+        "body": "Paths com comandos correspondentes viram curvas cúbicas absolutas, e cada ponto é interpolado a cada frame, a mesma regra que o Chrome segue."
+      },
+      {
+        "code": "<animateMotion>",
+        "title": "Motion paths",
+        "body": "Os elementos seguem qualquer path com rotate=\"auto\", keyPoints e cadência pelo comprimento de arco, do mesmo jeito que os navegadores os movem."
+      },
+      {
+        "code": "17 / 17 fe*",
+        "title": "Todas as primitivas de filtro",
+        "body": "Blur, matrizes de cor, morfologia e composição rodam nos filtros de GPU do Flutter; turbulência, iluminação e deslocamento são calculados pixel a pixel em Dart."
+      },
+      {
+        "code": "<mask> · <clipPath>",
+        "title": "Máscaras e clipping",
+        "body": "Máscaras de luminância e alfa, clip paths aninhados, unidades objectBoundingBox e composição de camadas na mesma ordem do navegador."
+      },
+      {
+        "code": "<textPath>",
+        "title": "Texto rico",
+        "body": "tspan, posição e rotação por glifo, textPath, bidi e RTL, decorações, linhas de base e fontes @font-face em WOFF e WOFF2."
+      },
+      {
+        "code": "<script>",
+        "title": "JavaScript e SVGator",
+        "body": "Scripts inline e exportações JS do SVGator rodam em um motor QuickJS embarcado, com uma ponte para o DOM do SVG, no Android, iOS, macOS, Windows e Linux."
+      }
+    ],
+    "more": "Saiba mais"
+  },
+  "pipeline": {
+    "label": "Como funciona",
+    "title": "Um pequeno motor de navegador, escrito para o Flutter.",
+    "body": "O arquivo passa pelo parser e vira um DOM vivo do SVG, recebe os estilos de uma cascata CSS e se transforma em uma única lista de animações SMIL, com os CSS keyframes incluídos. A partir daí, cada frame é uma função pura do tempo: um único relógio faz seek na linha do tempo, e o painter desenha o resultado direto no canvas do Flutter. Arquivos estáticos seguem o mesmo caminho, então um ícone estático tem a mesma fidelidade de filtros, máscaras e texto que uma cena animada.",
+    "link": "Ler a análise aprofundada da arquitetura"
+  },
+  "quickStart": {
+    "label": "Início rápido",
+    "title": "Do pubspec à animação rodando em três passos.",
+    "steps": [
+      {
+        "title": "Adicione o pacote",
+        "body": "Uma única dependência. A ponte JavaScript nativa é compilada junto com o seu app, então não há toolchain para instalar."
+      },
+      {
+        "title": "Renderize qualquer SVG",
+        "body": "O FSvgPicture lê o arquivo, procura marcadores de animação e escolhe por você o renderizador estático ou o animado."
+      },
+      {
+        "title": "Assuma o controle",
+        "body": "Conecte um AnimatedSvgController para reproduzir, pausar, fazer seek, mudar a velocidade, inverter a direção ou alternar entre views do SVG."
+      }
+    ]
+  },
+  "compare": {
+    "label": "Comparação",
+    "title": "Onde o full_svg_flutter se encaixa.",
+    "intro": "O flutter_svg é excelente para ícones estáticos. Lottie e Rive são ótimos quando você cria as animações neles. O full_svg_flutter é para o caso em que o asset já é um SVG e deve continuar sendo.",
+    "feature": "Recurso",
+    "columns": [
+      "full_svg_flutter",
+      "flutter_svg",
+      "Lottie / Rive",
+      "WebView"
+    ],
+    "rows": [
+      {
+        "feature": "SVG estático",
+        "values": [
+          "yes",
+          "yes",
+          "convert",
+          "yes"
+        ]
+      },
+      {
+        "feature": "Animação SMIL",
+        "values": [
+          "yes",
+          "no",
+          "convert",
+          "yes"
+        ]
+      },
+      {
+        "feature": "CSS @keyframes dentro do SVG",
+        "values": [
+          "yes",
+          "no",
+          "convert",
+          "yes"
+        ]
+      },
+      {
+        "feature": "Path morphing",
+        "values": [
+          "yes",
+          "no",
+          "convert",
+          "yes"
+        ]
+      },
+      {
+        "feature": "Todas as 17 primitivas de filtro",
+        "values": [
+          "yes",
+          "partial",
+          "varies",
+          "yes"
+        ]
+      },
+      {
+        "feature": "Exportações JavaScript do SVGator",
+        "values": [
+          "native",
+          "no",
+          "convert",
+          "yes"
+        ]
+      },
+      {
+        "feature": "Reprodução, pausa, seek e velocidade",
+        "values": [
+          "yes",
+          "no",
+          "yes",
+          "partial"
+        ]
+      },
+      {
+        "feature": "O arquivo .svg continua sendo a fonte",
+        "values": [
+          "yes",
+          "yes",
+          "no",
+          "yes"
+        ]
+      },
+      {
+        "feature": "Pintado pelo Flutter, sem platform view",
+        "values": [
+          "yes",
+          "yes",
+          "yes",
+          "no"
+        ]
+      },
+      {
+        "feature": "API compatível com flutter_svg",
+        "values": [
+          "yes",
+          "na",
+          "no",
+          "no"
+        ]
+      }
+    ],
+    "legend": {
+      "yes": "Sim",
+      "no": "Não",
+      "partial": "Em parte",
+      "convert": "Após conversão",
+      "varies": "Varia",
+      "native": "Sim, em plataformas nativas",
+      "na": "Não se aplica"
+    },
+    "note": "Lottie e Rive reproduzem formatos próprios; a tabela trata de usar um arquivo SVG existente do jeito que ele é.",
+    "link": "Ler a comparação completa"
+  },
+  "guides": {
+    "label": "Documentação",
+    "title": "Guias e análises aprofundadas.",
+    "intro": "Comece pelos guias e depois veja como o motor funciona por dentro: o parser e a cascata, o modelo de timing, o pipeline de filtros e a ponte JavaScript.",
+    "groups": {
+      "docs": "Guias",
+      "internals": "Por dentro do motor",
+      "compare": "Como escolher uma abordagem"
+    },
+    "minutes": "{minutes} min de leitura"
+  },
+  "releases": {
+    "label": "Histórico de releases",
+    "title": "Construído em público, uma release de cada vez.",
+    "items": {
+      "1.6.1": "Pronto para o Flutter 3.50: o pacote não importa mais o material.dart.",
+      "1.6.0": "context-fill e context-stroke do SVG 2, animações CSS dentro de @media, var() e calc() em valores de animação.",
+      "1.5.4": "Builds para Flutter Web, com dart2js e com Wasm. Na web, os scripts SVG são ignorados.",
+      "1.5.3": "Builds no Linux com o quickjs_engine 0.1.7.",
+      "1.5.2": "SVGs com JavaScript no iOS, Swift Package Manager e Android Gradle Plugin 9.",
+      "1.5.1": "Comprimentos em porcentagem e efeitos de objectBoundingBox fiéis ao navegador.",
+      "1.5.0": "O inspetor FullSVG para o Flutter DevTools.",
+      "1.4.0": "Filtros de grupo completos e origens de transformação fiéis à geometria.",
+      "1.2.0": "Um único motor de renderização autônomo para SVG estático e animado.",
+      "1.1.0": "Um runtime JavaScript para scripts SVG e exportações do SVGator.",
+      "1.0.0": "Primeira release pública."
+    },
+    "changelog": "Changelog completo no pub.dev"
+  },
+  "faq": {
+    "label": "Perguntas frequentes",
+    "title": "As perguntas mais buscadas.",
+    "items": [
+      {
+        "q": "O Flutter suporta SVG animado?",
+        "a": "Não por padrão. O Flutter desenha paths vetoriais, mas a animação SVG precisa de um runtime para SMIL, CSS @keyframes e interpolação de valores. O full_svg_flutter adiciona esse runtime como um pacote Dart comum, sem código nativo de renderização e sem WebView."
+      },
+      {
+        "q": "O flutter_svg suporta animação?",
+        "a": "Não. O flutter_svg renderiza SVG estático e ignora animações SMIL e CSS. O full_svg_flutter mantém a mesma API do SvgPicture para os usos estáticos e adiciona o FSvgPicture, que reproduz arquivos animados."
+      },
+      {
+        "q": "Como reproduzir um SVG animado no Flutter?",
+        "a": "Adicione o full_svg_flutter e renderize o arquivo com FSvgPicture.asset('assets/animation.svg'). O widget encontra os marcadores de animação e os reproduz. Para reproduzir, pausar, fazer seek e mudar a velocidade, use o AnimatedSvgPicture com um AnimatedSvgController."
+      },
+      {
+        "q": "Posso usar animações do SVGator no Flutter?",
+        "a": "Sim, nos dois modos de exportação. As exportações SMIL e CSS rodam no motor de animação embutido. As exportações JavaScript executam o script original do player em um motor QuickJS embarcado, no Android, iOS, macOS, Windows e Linux."
+      },
+      {
+        "q": "Ele é um substituto direto do flutter_svg?",
+        "a": "Para SVG estático, sim: SvgPicture, ColorMapper, SvgTheme e os loaders mantêm as assinaturas do flutter_svg, então normalmente só o import muda. Os arquivos animados passam a usar o FSvgPicture."
+      },
+      {
+        "q": "Ele usa WebView ou platform views?",
+        "a": "Não. Tudo é pintado pelo Flutter no próprio canvas, com Skia ou Impeller, então um SVG é composto, recortado, rolado e transformado como qualquer outro widget."
+      },
+      {
+        "q": "SVG animado pode substituir Lottie ou Rive?",
+        "a": "Quando o asset já é um SVG, sim: você pula a etapa de conversão e mantém um único arquivo-fonte. Quando o time cria as animações no Lottie ou no Rive, esses players continuam sendo a escolha natural."
+      },
+      {
+        "q": "Quais plataformas são suportadas?",
+        "a": "Android, iOS, macOS, Windows, Linux e a web, com dart2js e com Wasm. Na web, os scripts SVG são ignorados, fontes WOFF e WOFF2 comprimidas não são decodificadas e file:// não está disponível. Todo o resto renderiza e anima."
+      },
+      {
+        "q": "Posso pausar, fazer seek ou mudar a velocidade de uma animação SVG?",
+        "a": "Sim. O AnimatedSvgController tem pause, resume, seek, restart, setPlaybackRate, reverse e switchToView, e notifica os listeners quando o estado muda."
+      },
+      {
+        "q": "É rápido o bastante para listas e rolagem?",
+        "a": "SVGs estáticos são pintados uma vez e ficam em um repaint boundary, então uma lista de ícones não é repintada durante a rolagem. SVGs animados são repintados a cada frame, então cadeias longas de filtros e centenas de elementos animados custam tempo de frame em aparelhos lentos. O repositório traz benchmarks de grades de ícones, de rolagem e de estabilidade de frames em animações."
+      },
+      {
+        "q": "Quais recursos do SVG não são suportados?",
+        "a": "O conteúdo de foreignObject, o timing wallclock() do SMIL, media queries CSS de tamanho ou de esquema de cores e, nos scripts, APIs do navegador além do DOM do SVG, como layout ou rede. A página de limitações do repositório traz os detalhes."
+      },
+      {
+        "q": "Quem mantém o full_svg_flutter?",
+        "a": "Denis Nadey, Engineering Manager e engenheiro Flutter. O pacote tem licença MIT e é publicado no pub.dev pelo publisher verificado denisnadey.com; issues e pull requests são bem-vindos no GitHub."
+      }
+    ]
+  },
+  "author": {
+    "label": "Quem desenvolve",
+    "title": "Feito por Denis Nadey.",
+    "body": "Denis é Engineering Manager e engenheiro Flutter hands-on. Ele começou o full_svg_flutter depois que assets animados demais precisaram ser convertidos, achatados ou descartados, e o mantém junto com o quickjs_engine e o woff2. A maioria das releases é moldada por issues e pull requests da comunidade.",
+    "about": "Sobre Denis",
+    "contact": "Trabalhe com Denis",
+    "publisher": "Publisher verificado no pub.dev"
+  },
+  "related": {
+    "label": "Desenvolvidos em paralelo",
+    "title": "Dois pacotes que nasceram do motor."
+  },
+  "guide": {
+    "kicker": {
+      "docs": "Guia",
+      "internals": "Por dentro do motor",
+      "compare": "Comparação"
+    },
+    "allGuides": "Todos os guias",
+    "onThisPage": "Nesta página",
+    "previous": "Anterior",
+    "next": "Próximo",
+    "updated": "Atualizado em {date}",
+    "minutes": "{minutes} min de leitura",
+    "version": "Escrito para o full_svg_flutter {version}",
+    "issue": "Encontrou uma lacuna ou uma diferença de renderização? Abra uma issue",
+    "overview": "Visão geral do full_svg_flutter"
+  },
+  "figures": {
+    "once": "Uma vez por documento",
+    "everyFrame": "A cada frame",
+    "nextVsync": "próximo vsync",
+    "scriptOnly": "só com <script>",
+    "none": "nenhum",
+    "found": "encontrados",
+    "swap": "troca em t = 0.5",
+    "content": "Conteúdo",
+    "mask": "Máscara · luminância",
+    "result": "Resultado",
+    "output": "Saída",
+    "theElement": "o elemento",
+    "primitives": "primitivas de filtro",
+    "click": "clique",
+    "repeat": "repetição {n}",
+    "textOnPath": "o texto segue a curva, glifo a glifo"
+  },
+  "cta": {
+    "explore": "Explorar o full_svg_flutter",
+    "docs": "Documentação completa e análises aprofundadas"
+  }
+}

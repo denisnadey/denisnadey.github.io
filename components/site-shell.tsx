@@ -1,13 +1,16 @@
 import { getCopy, locales, type Locale, type PageSlug } from "@/content";
 import { getBlogCopy } from "@/content/blog";
 import { getDocsCopy } from "@/content/docs";
+import { fsfSection, getFsfCopy } from "@/content/fsf";
 import { getPositioning } from "@/content/positioning";
 import { links, routePath, siteName } from "@/content/shared";
 import { ThemeToggle } from "./theme-toggle";
 
-type NavSlug = PageSlug | "docs" | "blog";
-type HeaderPage = NavSlug | "home" | `blog/${string}`;
-const navPages: NavSlug[] = ["work", "services", "open-source", "docs", "blog", "experience", "about"];
+type NavSlug = PageSlug | "docs" | "blog" | typeof fsfSection;
+type HeaderPage = NavSlug | "home" | `blog/${string}` | `${typeof fsfSection}/${string}`;
+/** The desktop bar has room for seven items; the docs hub stays one tap away in the menu, the footer, and the package pages. */
+const navPages: NavSlug[] = ["work", "services", fsfSection, "open-source", "blog", "experience", "about"];
+const menuPages: NavSlug[] = ["work", "services", fsfSection, "open-source", "docs", "blog", "experience", "about"];
 
 export function ExternalLink({ href, children, className, label }: { href: string; children: React.ReactNode; className?: string; label?: string }) {
   return <a className={className} href={href} target="_blank" rel="noreferrer">{children}<span className="sr-only"> ({label ?? getCopy("en").common.external})</span></a>;
@@ -19,9 +22,10 @@ export function SiteHeader({ locale, page = "home", available = locales }: { loc
   const docs = getDocsCopy(locale);
   const blog = getBlogCopy(locale);
   const position = getPositioning(locale);
-  const label = (slug: NavSlug | "home") => (slug === "docs" ? docs.navLabel : slug === "blog" ? blog.navLabel : copy.nav[slug]);
-  // A blog post is inside the Blog section, but only the index is the current page.
-  const current = (slug: NavSlug | "home") => (page === slug ? "page" : slug === "blog" && page.startsWith("blog/") ? "true" : undefined);
+  const fsf = getFsfCopy(locale);
+  const label = (slug: NavSlug | "home") => (slug === "docs" ? docs.navLabel : slug === "blog" ? blog.navLabel : slug === fsfSection ? fsf.navLabel : copy.nav[slug]);
+  // A blog post or a guide is inside its section, but only the section index is the current page.
+  const current = (slug: NavSlug | "home") => (page === slug ? "page" : (slug === "blog" || slug === fsfSection) && page.startsWith(`${slug}/`) ? "true" : undefined);
   const translationHref = (candidate: Locale) => (page === "home" ? routePath(candidate) : available.includes(candidate) ? routePath(candidate, page) : routePath(candidate, "blog"));
   return (
     <header className="site-header">
@@ -41,7 +45,7 @@ export function SiteHeader({ locale, page = "home", available = locales }: { loc
         <details className="mobile-menu">
           <summary>{copy.common.menu}</summary>
           <nav aria-label={copy.common.menu}>
-            {(["home", ...navPages, "contact"] as Array<NavSlug | "home">).map((slug) => {
+            {(["home", ...menuPages, "contact"] as Array<NavSlug | "home">).map((slug) => {
               const href = slug === "home" ? routePath(locale) : routePath(locale, slug);
               return <a key={slug} href={href} aria-current={current(slug)}>{label(slug)}</a>;
             })}
@@ -62,6 +66,7 @@ export function SiteFooter({ locale }: { locale: Locale }) {
       <nav aria-label={copy.common.menu}>
         <a href={routePath(locale, "work")}>{copy.nav.work}</a>
         <a href={routePath(locale, "services")}>{copy.nav.services}</a>
+        <a href={routePath(locale, fsfSection)}>{getFsfCopy(locale).navLabel}</a>
         <a href={routePath(locale, "open-source")}>{copy.nav["open-source"]}</a>
         <a href={routePath(locale, "docs")}>{docs.navLabel}</a>
         <a href={routePath(locale, "blog")}>{blog.navLabel}</a>

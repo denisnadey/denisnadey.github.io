@@ -8,10 +8,12 @@ export type Inline =
 
 export type Block =
   | { type: "paragraph"; children: Inline[] }
-  | { type: "heading"; level: 2 | 3; children: Inline[]; id: string }
+  | { type: "heading"; level: 2 | 3; children: Inline[]; id: string; pinned?: boolean }
   | { type: "list"; ordered: boolean; items: Inline[][] }
   | { type: "code"; lang: string; value: string }
   | { type: "flow"; steps: Inline[][] }
+  | { type: "figure"; name: string; caption: Inline[] }
+  | { type: "table"; head: Inline[][]; align: Array<"center" | "right" | null>; rows: Inline[][][] }
   | { type: "quote"; children: Block[] }
   | { type: "rule" };
 

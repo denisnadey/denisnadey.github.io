@@ -44,11 +44,15 @@ function inlineOf(block) {
   if (block.type === "paragraph" || block.type === "heading") return block.children;
   if (block.type === "list") return block.items.flat();
   if (block.type === "flow") return block.steps.flat();
+  if (block.type === "figure") return block.caption;
+  if (block.type === "table") return [...block.head, ...block.rows.flat()].flat();
   return [];
 }
 
-function describe(block) {
+export function describe(block) {
   if (block.type === "heading") return `h${block.level}`;
+  if (block.type === "figure") return `figure:${block.name}`;
+  if (block.type === "table") return `table(${block.rows.length}x${block.head.length})`;
   if (block.type === "list") return `${block.ordered ? "ol" : "ul"}(${block.items.length})`;
   if (block.type === "code") return `code:${block.lang || "plain"}`;
   if (block.type === "flow") return `flow(${block.steps.length})`;
@@ -59,7 +63,7 @@ function describe(block) {
 
 const sameMultiset = (a, b) => JSON.stringify([...a].sort()) === JSON.stringify([...b].sort());
 
-function compareBlocks(source, target, where, errors, warnings) {
+export function compareBlocks(source, target, where, errors, warnings) {
   const expected = source.map(describe);
   const actual = target.map(describe);
   if (expected.join(" ") !== actual.join(" ")) {
@@ -71,20 +75,21 @@ function compareBlocks(source, target, where, errors, warnings) {
     const other = target[index];
     const label = `${where} block ${index + 1} (${describe(block)})`;
     if (block.type === "code" && (block.value !== other.value || block.lang !== other.lang)) errors.push(`${label}: code must be copied verbatim`);
+    if (block.type === "heading" && block.pinned && block.id !== other.id) errors.push(`${label}: keep the pinned anchor {#${block.id}}`);
     if (block.type === "quote") compareBlocks(block.children, other.children, label, errors, warnings);
     const sourceInline = inlineOf(block);
     const targetInline = inlineOf(other);
     if (!sameMultiset(collect(sourceInline, "link"), collect(targetInline, "link"))) errors.push(`${label}: link targets differ`);
     if (!sameMultiset(collect(sourceInline, "code"), collect(targetInline, "code"))) errors.push(`${label}: inline code differs`);
     if (countStrong(sourceInline) !== countStrong(targetInline)) warnings.push(`${label}: bold emphasis count differs`);
-    if (block.type === "paragraph") {
-      const text = plainText(block.children).trim();
-      if (text.length > 40 && text === plainText(other.children).trim()) errors.push(`${label}: paragraph is identical to English (untranslated?)`);
+    if (block.type === "paragraph" || block.type === "figure") {
+      const text = plainText(block.type === "figure" ? block.caption : block.children).trim();
+      if (text.length > 40 && text === plainText(other.type === "figure" ? other.caption : other.children).trim()) errors.push(`${label}: ${block.type} text is identical to English (untranslated?)`);
     }
   });
 }
 
-function keysOf(value, prefix = "") {
+export function keysOf(value, prefix = "") {
   return Object.entries(value).flatMap(([key, item]) => (item && typeof item === "object" ? keysOf(item, `${prefix}${key}.`) : [`${prefix}${key}`]));
 }
 

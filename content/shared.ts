@@ -7,6 +7,7 @@ export const links = {
   github: "https://github.com/denisnadey",
   repository: "https://github.com/denisnadey/flutter_full_svg_support",
   pub: "https://pub.dev/packages/full_svg_flutter",
+  publisher: "https://pub.dev/publishers/denisnadey.com/packages",
   woff2: "https://pub.dev/packages/woff2",
   quickjs: "https://pub.dev/packages/quickjs_engine",
   telegram: "https://t.me/denisdandy",
@@ -53,4 +54,4 @@ export const ogImage = {
   alt: "Denis Nadey — Engineering Manager and hands-on web, mobile, and AI product engineer",
 } as const;
 
-export const personSameAs = [links.linkedin, links.github, links.medium, links.telegram, links.pub, links.woff2, links.quickjs];
+export const personSameAs = [links.linkedin, links.github, links.medium, links.telegram, links.publisher, links.pub, links.woff2, links.quickjs];

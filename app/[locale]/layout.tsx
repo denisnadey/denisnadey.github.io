@@ -4,6 +4,7 @@ import { siteName, siteUrl } from "@/content/shared";
 import { notFound } from "next/navigation";
 import type { Metadata, Viewport } from "next";
 import "../globals.css";
+import "../fsf.css";
 
 const sans = Manrope({ variable: "--font-sans", subsets: ["latin", "cyrillic"], display: "swap" });
 // Every serif use in globals.css is weight 400, so ship the two static instances instead of two variable files.

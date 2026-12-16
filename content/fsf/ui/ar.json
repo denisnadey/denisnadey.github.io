@@ -1,0 +1,363 @@
+{
+  "navLabel": "full_svg_flutter",
+  "seo": {
+    "title": "full_svg_flutter: ملفات SVG متحركة في Flutter (SMIL و CSS والفلاتر)",
+    "description": "اعرض SVG المتحرك في Flutter بصيغة SVG: SMIL و CSS @keyframes و path morphing و 17 فلتراً و SVGator JS. API متوافقة مع flutter_svg، ووثائق وشروح معمّقة للمحرك."
+  },
+  "hero": {
+    "label": "حزمة Flutter · مفتوحة المصدر · MIT",
+    "titleLead": "SVG متحرك في Flutter، ",
+    "titleEmphasis": "يُعرض بصيغة SVG نفسها.",
+    "intro": "full_svg_flutter محرك SVG مستقل بذاته لـ Flutter. يشغّل حركات SMIL و CSS، ويحوّل المسارات من شكل إلى آخر، ويطبّق جميع filter primitives وعددها 17، ويصفّ النصوص الغنية، بل ويشغّل أيضاً تصديرات SVGator المعتمدة على JavaScript، مباشرةً من ملف ‎.svg. بلا تحويل إلى Lottie أو Rive، وبلا GIF، وبلا WebView.",
+    "byline": "أنشأها ويتولى صيانتها دينيس نادي",
+    "start": "ابدأ الآن",
+    "pub": "افتح على pub.dev",
+    "github": "الكود المصدري على GitHub",
+    "installLabel": "التثبيت",
+    "copy": "انسخ",
+    "copied": "تم النسخ"
+  },
+  "demo": {
+    "label": "SVG حي · ملف واحد",
+    "caption": "ملف SVG واحد يحرّكه متصفحك الآن عبر SMIL و CSS @keyframes و motion path وقناع وفلتر blur و textPath، وهي الميزات نفسها التي يشغّلها full_svg_flutter داخل Flutter. وتحاكي الأزرار أدناه API المتحكم في الحزمة.",
+    "play": "تشغيل",
+    "pause": "إيقاف مؤقت",
+    "restart": "من البداية",
+    "reverse": "للخلف",
+    "forward": "للأمام",
+    "speed": "السرعة",
+    "seek": "الموضع على الخط الزمني",
+    "xray": "تشريح",
+    "xrayHint": "أظهر ما الذي يحرّك كل جزء",
+    "apiLabel": "الاستدعاء نفسه في Flutter",
+    "reducedMotion": "الحركة متوقفة لأن نظامك يطلب تقليل الحركة. اضغط «تشغيل» لبدئها."
+  },
+  "stats": {
+    "label": "لقطة من pub.dev · {date}",
+    "version": "الإصدار الحالي",
+    "points": "pub points من أصل {max}",
+    "downloads": "تنزيلاً في آخر 30 يوماً",
+    "releases": "إصداراً منذ {date}",
+    "platforms": "منصات، من Android إلى الويب"
+  },
+  "features": {
+    "label": "ما الذي يعرضه",
+    "title": "ما يتحرك في المتصفح يمكنه أن يتحرك في Flutter.",
+    "intro": "SVG صيغة تعمل وقت التشغيل، لا مجرد صيغة للأيقونات. ويطبّق full_svg_flutter أجزاءها التي تعتمد عليها أصول المنتجات الحقيقية.",
+    "items": [
+      {
+        "code": "<animate> · <set>",
+        "title": "حركة SMIL",
+        "body": "animate و animateTransform و animateMotion و set، مع بدايات syncbase وبدايات الأحداث، والتكرار، و freeze، و keyTimes و keySplines، وكل أنماط calcMode."
+      },
+      {
+        "code": "@keyframes",
+        "title": "حركة CSS",
+        "body": "‎@keyframes مع easing لكل keyframe و steps()‎، وخصائص animation-*‎، والتحويلات، و var()‎ و calc()‎، بما فيها القواعد داخل ‎@media (prefers-reduced-motion)."
+      },
+      {
+        "code": "d → d′",
+        "title": "تحويل المسارات",
+        "body": "المسارات ذات الأوامر المتطابقة تتحول إلى منحنيات تكعيبية مطلقة، وتُستوفى كل نقطة في كل إطار، وفق القاعدة نفسها التي يتبعها Chrome."
+      },
+      {
+        "code": "<animateMotion>",
+        "title": "مسارات الحركة",
+        "body": "تتبع العناصر أي مسار مع rotate=\"auto\"‎ و keyPoints وتوزيع السرعة وفق طول القوس، تماماً كما تحرّكها المتصفحات."
+      },
+      {
+        "code": "17 / 17 fe*",
+        "title": "جميع filter primitives",
+        "body": "يعمل التمويه (blur) ومصفوفات الألوان و morphology والتركيب على فلاتر GPU في Flutter، أما turbulence والإضاءة والإزاحة (displacement) فتُحسب بكسلاً بكسلاً في Dart."
+      },
+      {
+        "code": "<mask> · <clipPath>",
+        "title": "الأقنعة والقص",
+        "body": "أقنعة luminance و alpha، ومسارات القص المتداخلة، ووحدات objectBoundingBox، وتركيب الطبقات بالترتيب الذي تتبعه المتصفحات."
+      },
+      {
+        "code": "<textPath>",
+        "title": "النصوص الغنية",
+        "body": "tspan، ومواضع الحروف ودورانها كلٌّ على حدة، و textPath، و bidi و RTL، وزخارف النص، وخطوط الأساس (baselines)، والخطوط المعرّفة في ‎@font-face بصيغتي WOFF و WOFF2."
+      },
+      {
+        "code": "<script>",
+        "title": "JavaScript و SVGator",
+        "body": "تعمل الـ scripts المضمّنة وتصديرات SVGator بصيغة JS داخل محرك QuickJS مضمَّن في الحزمة، عبر جسر إلى SVG DOM، على Android و iOS و macOS و Windows و Linux."
+      }
+    ],
+    "more": "اقرأ المزيد"
+  },
+  "pipeline": {
+    "label": "كيف يعمل",
+    "title": "محرك متصفح صغير، مكتوب من أجل Flutter.",
+    "body": "يُحلَّل الملف إلى SVG DOM حي، وتُطبَّق عليه الأنماط عبر CSS cascade، ثم يتحول إلى قائمة واحدة من حركات SMIL تشمل CSS keyframes أيضاً. بعد ذلك يصبح كل إطار دالة خالصة في الزمن: ساعة واحدة تنقل الخط الزمني إلى اللحظة المطلوبة، والـ painter يرسم النتيجة مباشرةً على الـ canvas في Flutter. وتسلك الملفات الثابتة المسار نفسه، فتحصل الأيقونة الثابتة على دقة الفلاتر والأقنعة والنصوص نفسها التي يحصل عليها المشهد المتحرك.",
+    "link": "اقرأ الشرح المعمّق للبنية"
+  },
+  "quickStart": {
+    "label": "بداية سريعة",
+    "title": "من pubspec إلى حركة تعمل في ثلاث خطوات.",
+    "steps": [
+      {
+        "title": "أضف الحزمة",
+        "body": "اعتمادية واحدة. يُبنى جسر JavaScript الأصلي مع تطبيقك، فلا حاجة إلى تثبيت أي سلسلة أدوات."
+      },
+      {
+        "title": "اعرض أي SVG",
+        "body": "يقرأ FSvgPicture الملف، ويبحث عن علامات الحركة، ثم يختار لك الـ renderer الثابت أو المتحرك."
+      },
+      {
+        "title": "تحكّم في التشغيل",
+        "body": "اربط AnimatedSvgController لتشغيل الحركة أو إيقافها مؤقتاً أو الانتقال فيها (seek) أو تغيير سرعتها أو عكس اتجاهها أو التبديل بين SVG views."
+      }
+    ]
+  },
+  "compare": {
+    "label": "مقارنة",
+    "title": "موقع full_svg_flutter بين البدائل.",
+    "intro": "flutter_svg ممتاز للأيقونات الثابتة، و Lottie و Rive رائعان حين تصمّم الحركة فيهما أصلاً. أما full_svg_flutter فهو للحالة التي يكون فيها الأصل ملف SVG من البداية ويجب أن يبقى كذلك.",
+    "feature": "القدرة",
+    "columns": [
+      "full_svg_flutter",
+      "flutter_svg",
+      "Lottie / Rive",
+      "WebView"
+    ],
+    "rows": [
+      {
+        "feature": "SVG الثابت",
+        "values": [
+          "yes",
+          "yes",
+          "convert",
+          "yes"
+        ]
+      },
+      {
+        "feature": "حركة SMIL",
+        "values": [
+          "yes",
+          "no",
+          "convert",
+          "yes"
+        ]
+      },
+      {
+        "feature": "CSS @keyframes داخل SVG",
+        "values": [
+          "yes",
+          "no",
+          "convert",
+          "yes"
+        ]
+      },
+      {
+        "feature": "تحويل المسارات (path morphing)",
+        "values": [
+          "yes",
+          "no",
+          "convert",
+          "yes"
+        ]
+      },
+      {
+        "feature": "جميع filter primitives وعددها 17",
+        "values": [
+          "yes",
+          "partial",
+          "varies",
+          "yes"
+        ]
+      },
+      {
+        "feature": "تصديرات SVGator المعتمدة على JavaScript",
+        "values": [
+          "native",
+          "no",
+          "convert",
+          "yes"
+        ]
+      },
+      {
+        "feature": "التشغيل والإيقاف المؤقت و seek والسرعة",
+        "values": [
+          "yes",
+          "no",
+          "yes",
+          "partial"
+        ]
+      },
+      {
+        "feature": "يبقى ملف ‎.svg هو المصدر",
+        "values": [
+          "yes",
+          "yes",
+          "no",
+          "yes"
+        ]
+      },
+      {
+        "feature": "يرسمه Flutter، بلا platform view",
+        "values": [
+          "yes",
+          "yes",
+          "yes",
+          "no"
+        ]
+      },
+      {
+        "feature": "API متوافقة مع flutter_svg",
+        "values": [
+          "yes",
+          "na",
+          "no",
+          "no"
+        ]
+      }
+    ],
+    "legend": {
+      "yes": "نعم",
+      "no": "لا",
+      "partial": "جزئياً",
+      "convert": "بعد التحويل",
+      "varies": "يختلف",
+      "native": "نعم، على المنصات الأصلية",
+      "na": "لا ينطبق"
+    },
+    "note": "يشغّل Lottie و Rive صيغهما الخاصة، أما هذا الجدول فيقارن استخدام ملف SVG موجود كما هو.",
+    "link": "اقرأ المقارنة الكاملة"
+  },
+  "guides": {
+    "label": "التوثيق",
+    "title": "أدلة وشروح معمّقة.",
+    "intro": "ابدأ بالأدلة، ثم اطّلع على طريقة عمل المحرك من الداخل: المحلّل (parser) والـ cascade، ونموذج التوقيت، وخط معالجة الفلاتر، وجسر JavaScript.",
+    "groups": {
+      "docs": "الأدلة",
+      "internals": "داخل المحرك",
+      "compare": "اختيار النهج"
+    },
+    "minutes": "مدة القراءة: {minutes} د"
+  },
+  "releases": {
+    "label": "سجل الإصدارات",
+    "title": "يُطوَّر علناً، إصداراً بعد إصدار.",
+    "items": {
+      "1.6.1": "جاهزة لـ Flutter 3.50: لم تعد الحزمة تستورد material.dart.",
+      "1.6.0": "context-fill و context-stroke من SVG 2، وحركات CSS داخل ‎@media، و var()‎ و calc()‎ في قيم الحركة.",
+      "1.5.4": "البناء لـ Flutter Web، عبر dart2js وعبر Wasm. وتُتخطّى scripts ملفات SVG على الويب.",
+      "1.5.3": "البناء على Linux عبر quickjs_engine 0.1.7.",
+      "1.5.2": "ملفات SVG المعتمدة على JavaScript على iOS، و Swift Package Manager، و Android Gradle Plugin 9.",
+      "1.5.1": "أطوال بالنسب المئوية وتأثيرات objectBoundingBox مطابقة لما في المتصفح.",
+      "1.5.0": "أداة الفحص FullSVG في Flutter DevTools.",
+      "1.4.0": "فلاتر المجموعات كاملةً، ونقاط أصل للتحويلات دقيقة هندسياً.",
+      "1.2.0": "محرك عرض واحد مستقل بذاته لملفات SVG الثابتة والمتحركة.",
+      "1.1.0": "runtime لـ JavaScript يشغّل scripts ملفات SVG وتصديرات SVGator.",
+      "1.0.0": "أول إصدار عام."
+    },
+    "changelog": "سجل التغييرات الكامل على pub.dev"
+  },
+  "faq": {
+    "label": "أسئلة شائعة",
+    "title": "أسئلة يكثر البحث عنها.",
+    "items": [
+      {
+        "q": "هل يدعم Flutter ملفات SVG المتحركة؟",
+        "a": "ليس بشكل مدمج. يرسم Flutter المسارات المتجهية، لكن حركة SVG تحتاج إلى runtime يتولى SMIL و CSS @keyframes واستيفاء القيم. ويضيف full_svg_flutter هذا الـ runtime في صورة حزمة Dart عادية، من دون كود عرض أصلي ومن دون WebView."
+      },
+      {
+        "q": "هل يدعم flutter_svg الحركة؟",
+        "a": "لا. يعرض flutter_svg ملفات SVG الثابتة ويتجاهل حركات SMIL و CSS. أما full_svg_flutter فيُبقي على SvgPicture بالـ API نفسها في مواضع الاستدعاء الثابتة، ويضيف FSvgPicture الذي يشغّل الملفات المتحركة."
+      },
+      {
+        "q": "كيف أشغّل ملف SVG متحركاً في Flutter؟",
+        "a": "أضف full_svg_flutter واعرض الملف باستخدام FSvgPicture.asset('assets/animation.svg'). يعثر الـ widget على علامات الحركة ويشغّلها. وللتشغيل والإيقاف المؤقت و seek والتحكم في السرعة، استخدم AnimatedSvgPicture مع AnimatedSvgController."
+      },
+      {
+        "q": "هل يمكنني استخدام حركات SVGator في Flutter؟",
+        "a": "نعم، في وضعَي التصدير كليهما. تعمل تصديرات SMIL و CSS على محرك الحركة المدمج، أما تصديرات JavaScript فتشغّل script المشغّل الأصلي داخل محرك QuickJS مضمَّن في الحزمة، على Android و iOS و macOS و Windows و Linux."
+      },
+      {
+        "q": "هل هو بديل مباشر لـ flutter_svg؟",
+        "a": "بالنسبة إلى SVG الثابت، نعم: تحتفظ SvgPicture و ColorMapper و SvgTheme والـ loaders بتواقيعها كما في flutter_svg، لذا لا يتغير في الغالب سوى سطر import. أما الملفات المتحركة فتنتقل إلى FSvgPicture."
+      },
+      {
+        "q": "هل يستخدم WebView أو platform views؟",
+        "a": "لا. يرسم Flutter كل شيء على الـ canvas الخاص به، عبر Skia أو Impeller، فيُركَّب ملف SVG ويُقَصّ ويُمرَّر ويُحوَّل مثل أي widget آخر."
+      },
+      {
+        "q": "هل يمكن لـ SVG المتحرك أن يحلّ محل Lottie أو Rive؟",
+        "a": "إذا كان الأصل ملف SVG من الأساس، فنعم: تتخطى خطوة التحويل وتحتفظ بملف مصدر واحد. أما إذا كان الفريق يصمّم في Lottie أو Rive، فيبقى مشغّلاهما الخيار الطبيعي."
+      },
+      {
+        "q": "ما المنصات المدعومة؟",
+        "a": "Android و iOS و macOS و Windows و Linux والويب، عبر dart2js وعبر Wasm. على الويب تُتخطّى scripts ملفات SVG، ولا يُفكّ ترميز خطوط WOFF و WOFF2 المضغوطة، ولا يتوفر file://‎. وكل ما عدا ذلك يُعرض ويتحرك."
+      },
+      {
+        "q": "هل يمكنني إيقاف حركة SVG مؤقتاً أو الانتقال إلى موضع فيها أو تغيير سرعتها؟",
+        "a": "نعم. يوفّر AnimatedSvgController الدوال pause و resume و seek و restart و setPlaybackRate و reverse و switchToView، ويُخطر المستمعين (listeners) عند تغيّر الحالة."
+      },
+      {
+        "q": "هل هو سريع بما يكفي للقوائم والتمرير؟",
+        "a": "تُرسم ملفات SVG الثابتة مرة واحدة وتُحفظ داخل repaint boundary، فلا يُعاد رسم قائمة الأيقونات أثناء تمريرها. أما ملفات SVG المتحركة فيُعاد رسمها في كل إطار، لذا تستهلك سلاسل الفلاتر الطويلة ومئات العناصر المتحركة من زمن الإطار على الأجهزة البطيئة. ويضم المستودع اختبارات أداء (benchmarks) لشبكات الأيقونات والتمرير وثبات إطارات الحركة."
+      },
+      {
+        "q": "ما ميزات SVG غير المدعومة؟",
+        "a": "محتوى foreignObject، وتوقيت wallclock()‎ في SMIL، واستعلامات الوسائط (media queries) في CSS المتعلقة بالحجم أو بنظام الألوان، وواجهات API الخاصة بالمتصفح التي تتجاوز SVG DOM داخل الـ scripts، مثل التخطيط أو الشبكة. وتسرد صفحة القيود في المستودع التفاصيل."
+      },
+      {
+        "q": "من يتولى صيانة full_svg_flutter؟",
+        "a": "دينيس نادي، مدير هندسة ومهندس Flutter. الحزمة مرخّصة بموجب MIT، وينشرها على pub.dev الناشر الموثَّق denisnadey.com، ويُرحَّب بالـ issues والـ pull requests على GitHub."
+      }
+    ]
+  },
+  "author": {
+    "label": "من يبنيها",
+    "title": "يبنيها دينيس نادي.",
+    "body": "دينيس مدير هندسة ومهندس Flutter عملي. بدأ full_svg_flutter بعدما كثرت الأصول المتحركة التي كان لا بد من تحويلها أو تسطيحها أو التخلي عنها، ويتولى صيانته إلى جانب quickjs_engine و woff2. وتأخذ معظم الإصدارات شكلها من الـ issues والـ pull requests التي يرسلها المجتمع.",
+    "about": "عن دينيس",
+    "contact": "اعمل مع دينيس",
+    "publisher": "ناشر موثَّق على pub.dev"
+  },
+  "related": {
+    "label": "بُنيت إلى جانبها",
+    "title": "حزمتان وُلدتا من المحرك."
+  },
+  "guide": {
+    "kicker": {
+      "docs": "دليل",
+      "internals": "داخل المحرك",
+      "compare": "مقارنة"
+    },
+    "allGuides": "كل الأدلة",
+    "onThisPage": "في هذه الصفحة",
+    "previous": "السابق",
+    "next": "التالي",
+    "updated": "آخر تحديث: {date}",
+    "minutes": "مدة القراءة: {minutes} د",
+    "version": "كُتب لـ full_svg_flutter {version}",
+    "issue": "هل وجدت نقصاً أو اختلافاً في العرض؟ افتح issue",
+    "overview": "نظرة عامة على full_svg_flutter"
+  },
+  "figures": {
+    "once": "مرة لكل مستند",
+    "everyFrame": "في كل إطار",
+    "nextVsync": "الـ vsync التالي",
+    "scriptOnly": "مع <script> فقط",
+    "none": "لا شيء",
+    "found": "وُجدت",
+    "swap": "يتبدّل عند t = 0.5",
+    "content": "المحتوى",
+    "mask": "القناع · luminance",
+    "result": "النتيجة",
+    "output": "الناتج",
+    "theElement": "العنصر نفسه",
+    "primitives": "filter primitives",
+    "click": "نقرة",
+    "repeat": "تكرار {n}",
+    "textOnPath": "النص يتبع المنحنى حرفاً حرفاً"
+  },
+  "cta": {
+    "explore": "استكشف full_svg_flutter",
+    "docs": "التوثيق الكامل والشروح المعمّقة"
+  }
+}

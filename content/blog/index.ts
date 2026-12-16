@@ -31,6 +31,7 @@ export type BlogPost = BlogPostMeta & {
 export const blogSourceLocale: Locale = "en";
 
 const postMeta: BlogPostMeta[] = [
+  { slug: "full-svg-flutter-1-6", published: "2026-12-16", kind: "article", tags: ["full_svg_flutter", "Flutter Web", "Animated SVG", "Release notes"] },
   { slug: "full-svg-flutter-1-5", published: "2026-10-07", kind: "article", tags: ["full_svg_flutter", "Flutter DevTools", "Animated SVG", "Release notes"] },
   { slug: "quickjs-engine-0-1-6", published: "2026-10-07", kind: "article", tags: ["quickjs_engine", "Swift Package Manager", "Android", "Release notes"] },
   { slug: "my-own-corner-of-the-internet", published: "2026-09-02T20:39:16Z", kind: "post", linkedin: "https://www.linkedin.com/feed/update/urn:li:activity:7501015913970864129/", tags: ["Flutter", "Engineering leadership", "Open source"] },

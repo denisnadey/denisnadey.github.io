@@ -1,0 +1,363 @@
+{
+  "navLabel": "full_svg_flutter",
+  "seo": {
+    "title": "full_svg_flutter: animēts SVG Flutter lietotnēm (SMIL, CSS, filtri)",
+    "description": "Renderējiet animētu SVG Flutter vidē kā SVG: SMIL, CSS @keyframes, path morphing, 17 filtri, SVGator JS. Ar flutter_svg saderīgs API, ceļveži, dzinēja apskati."
+  },
+  "hero": {
+    "label": "Flutter pakotne · atvērtais kods · MIT",
+    "titleLead": "Animēts SVG Flutter vidē, ",
+    "titleEmphasis": "renderēts kā SVG.",
+    "intro": "full_svg_flutter ir patstāvīgs SVG dzinējs Flutter lietotnēm. Tas atskaņo SMIL un CSS animācijas, morfē formas, apstrādā visus 17 filtru primitīvus, izkārto formatētu tekstu un pat izpilda SVGator JavaScript eksportus – tieši no .svg faila. Bez konvertēšanas uz Lottie vai Rive, bez GIF, bez WebView.",
+    "byline": "Izveidojis un uztur Deniss Nadejs",
+    "start": "Sākt darbu",
+    "pub": "Skatīt vietnē pub.dev",
+    "github": "Pirmkods vietnē GitHub",
+    "installLabel": "Instalēšana",
+    "copy": "Kopēt",
+    "copied": "Nokopēts"
+  },
+  "demo": {
+    "label": "SVG darbībā · viens fails",
+    "caption": "Viens SVG fails, ko jūsu pārlūks tieši tagad animē ar SMIL, CSS @keyframes, kustības trajektoriju, masku, izpludināšanas filtru un textPath: tās pašas iespējas, ko full_svg_flutter atskaņo Flutter lietotnē. Pogas zemāk atbilst pakotnes kontrollera API.",
+    "play": "Atskaņot",
+    "pause": "Pauzēt",
+    "restart": "No sākuma",
+    "reverse": "Atpakaļgaitā",
+    "forward": "Uz priekšu",
+    "speed": "Ātrums",
+    "seek": "Pozīcija laika joslā",
+    "xray": "Rentgens",
+    "xrayHint": "Parādīt, kas animē katru daļu",
+    "apiLabel": "Tas pats izsaukums Flutter kodā",
+    "reducedMotion": "Animācija ir apturēta, jo sistēmas iestatījumi prasa samazināt kustību. Lai to palaistu, nospiediet „Atskaņot”."
+  },
+  "stats": {
+    "label": "pub.dev dati · {date}",
+    "version": "pašreizējais laidiens",
+    "points": "pub punkti no {max}",
+    "downloads": "lejupielādes pēdējās 30 dienās",
+    "releases": "laidiens, pirmais – {date}",
+    "platforms": "platformas – no Android līdz tīmeklim"
+  },
+  "features": {
+    "label": "Ko pakotne renderē",
+    "title": "Ja animācija darbojas pārlūkā, tā var darboties arī Flutter lietotnē.",
+    "intro": "SVG ir izpildes laika formāts, ne tikai ikonu formāts. full_svg_flutter īsteno tās formāta daļas, uz kurām balstās reālu produktu grafika.",
+    "items": [
+      {
+        "code": "<animate> · <set>",
+        "title": "SMIL animācija",
+        "body": "animate, animateTransform, animateMotion un set ar syncbase un notikumu sākuma laikiem, atkārtojumiem, freeze, keyTimes, keySplines un visiem calcMode režīmiem."
+      },
+      {
+        "code": "@keyframes",
+        "title": "CSS animācija",
+        "body": "@keyframes ar atsevišķu laika funkciju katram atslēgkadram un steps(), animation-* īpašības, transformācijas, var() un calc(), tostarp noteikumi blokos @media (prefers-reduced-motion)."
+      },
+      {
+        "code": "d → d′",
+        "title": "Formu morfēšana",
+        "body": "Ceļi ar atbilstošām komandām tiek pārvērsti absolūtās kubiskās līknēs, un katrs punkts tiek interpolēts katrā kadrā – pēc tā paša noteikuma, ko ievēro Chrome."
+      },
+      {
+        "code": "<animateMotion>",
+        "title": "Kustības trajektorijas",
+        "body": "Elementi pārvietojas pa jebkuru ceļu ar rotate=\"auto\", keyPoints un ātruma sadali pēc loka garuma – tāpat, kā tos pārvieto pārlūki."
+      },
+      {
+        "code": "17 / 17 fe*",
+        "title": "Visi filtru primitīvi",
+        "body": "Izpludināšana, krāsu matricas, morfoloģija un kompozīcija izmanto Flutter GPU filtrus; turbulence, apgaismojums un nobīdes kartes tiek aprēķināti pikseli pa pikselim Dart kodā."
+      },
+      {
+        "code": "<mask> · <clipPath>",
+        "title": "Maskas un apgriešana",
+        "body": "Spilgtuma un alfa maskas, ligzdoti apgriešanas ceļi, objectBoundingBox mērvienības un slāņu kompozīcija tādā pašā secībā kā pārlūkā."
+      },
+      {
+        "code": "<textPath>",
+        "title": "Formatēts teksts",
+        "body": "tspan, katra glifa pozīcija un pagrieziens, textPath, bidi un RTL, teksta dekorācijas, bāzes līnijas un @font-face fonti WOFF un WOFF2 formātā."
+      },
+      {
+        "code": "<script>",
+        "title": "JavaScript un SVGator",
+        "body": "Iegultie skripti un SVGator JS eksporti izpildās iekļautajā QuickJS dzinējā un piekļūst SVG caur DOM tiltu platformās Android, iOS, macOS, Windows un Linux."
+      }
+    ],
+    "more": "Lasīt vairāk"
+  },
+  "pipeline": {
+    "label": "Kā tas darbojas",
+    "title": "Neliels pārlūka dzinējs, kas uzrakstīts Flutter vajadzībām.",
+    "body": "Fails tiek parsēts dzīvā SVG DOM, tam tiek piemērota CSS kaskāde, un visas animācijas, arī CSS keyframes, tiek apvienotas vienā SMIL animāciju sarakstā. Pēc tam katrs kadrs ir tīra laika funkcija: viens pulkstenis pārtin laika joslu, un zīmētājs zīmē rezultātu tieši uz Flutter audekla. Statiskie faili iet to pašu ceļu, tāpēc statiskai ikonai filtri, maskas un teksts ir tikpat precīzi kā animētai ainai.",
+    "link": "Lasīt padziļināto arhitektūras apskatu"
+  },
+  "quickStart": {
+    "label": "Ātrais sākums",
+    "title": "Trīs soļi no pubspec līdz strādājošai animācijai.",
+    "steps": [
+      {
+        "title": "Pievienojiet pakotni",
+        "body": "Viena atkarība. Natīvais JavaScript tilts tiek būvēts kopā ar lietotni, tāpēc nekāda rīkķēde nav jāinstalē."
+      },
+      {
+        "title": "Renderējiet jebkuru SVG",
+        "body": "FSvgPicture nolasa failu, meklē animācijas pazīmes un pats izvēlas statisko vai animēto renderētāju."
+      },
+      {
+        "title": "Pārņemiet vadību",
+        "body": "Pievienojiet AnimatedSvgController, lai atskaņotu, pauzētu, pārtītu, mainītu ātrumu, palaistu atpakaļgaitā vai pārslēgtu SVG skatus."
+      }
+    ]
+  },
+  "compare": {
+    "label": "Salīdzinājums",
+    "title": "Kur noder full_svg_flutter.",
+    "intro": "flutter_svg lieliski der statiskām ikonām. Lottie un Rive ir labi, ja animācijas veidojat tieši tajos. full_svg_flutter ir paredzēta gadījumam, kad resurss jau ir SVG un tam jāpaliek par SVG.",
+    "feature": "Iespēja",
+    "columns": [
+      "full_svg_flutter",
+      "flutter_svg",
+      "Lottie / Rive",
+      "WebView"
+    ],
+    "rows": [
+      {
+        "feature": "Statisks SVG",
+        "values": [
+          "yes",
+          "yes",
+          "convert",
+          "yes"
+        ]
+      },
+      {
+        "feature": "SMIL animācija",
+        "values": [
+          "yes",
+          "no",
+          "convert",
+          "yes"
+        ]
+      },
+      {
+        "feature": "CSS @keyframes SVG failā",
+        "values": [
+          "yes",
+          "no",
+          "convert",
+          "yes"
+        ]
+      },
+      {
+        "feature": "Formu morfēšana",
+        "values": [
+          "yes",
+          "no",
+          "convert",
+          "yes"
+        ]
+      },
+      {
+        "feature": "Visi 17 filtru primitīvi",
+        "values": [
+          "yes",
+          "partial",
+          "varies",
+          "yes"
+        ]
+      },
+      {
+        "feature": "SVGator JavaScript eksporti",
+        "values": [
+          "native",
+          "no",
+          "convert",
+          "yes"
+        ]
+      },
+      {
+        "feature": "Atskaņošana, pauze, pārtīšana un ātrums",
+        "values": [
+          "yes",
+          "no",
+          "yes",
+          "partial"
+        ]
+      },
+      {
+        "feature": "Avots paliek .svg fails",
+        "values": [
+          "yes",
+          "yes",
+          "no",
+          "yes"
+        ]
+      },
+      {
+        "feature": "Zīmē Flutter, bez platformas skata",
+        "values": [
+          "yes",
+          "yes",
+          "yes",
+          "no"
+        ]
+      },
+      {
+        "feature": "Ar flutter_svg saderīgs API",
+        "values": [
+          "yes",
+          "na",
+          "no",
+          "no"
+        ]
+      }
+    ],
+    "legend": {
+      "yes": "Jā",
+      "no": "Nē",
+      "partial": "Daļēji",
+      "convert": "Pēc konvertēšanas",
+      "varies": "Dažādi",
+      "native": "Jā, natīvajās platformās",
+      "na": "Nav attiecināms"
+    },
+    "note": "Lottie un Rive atskaņo savus formātus; tabula salīdzina esoša SVG faila izmantošanu bez izmaiņām.",
+    "link": "Lasīt pilnu salīdzinājumu"
+  },
+  "guides": {
+    "label": "Dokumentācija",
+    "title": "Ceļveži un padziļināti apskati.",
+    "intro": "Sāciet ar ceļvežiem, pēc tam ieskatieties dzinēja iekšienē: parsētājs un kaskāde, laika modelis, filtru konveijers un JavaScript tilts.",
+    "groups": {
+      "docs": "Ceļveži",
+      "internals": "Dzinēja uzbūve",
+      "compare": "Pieejas izvēle"
+    },
+    "minutes": "{minutes} min lasīšanai"
+  },
+  "releases": {
+    "label": "Laidienu vēsture",
+    "title": "Izstrādāts publiski, laidiens pēc laidiena.",
+    "items": {
+      "1.6.1": "Gatavība Flutter 3.50: pakotne vairs neimportē material.dart.",
+      "1.6.0": "SVG 2 context-fill un context-stroke, CSS animācijas @media blokos, var() un calc() animāciju vērtībās.",
+      "1.5.4": "Flutter Web būvējumi – ar dart2js un ar Wasm. Tīmeklī SVG skripti tiek izlaisti.",
+      "1.5.3": "Linux būvējumi ar quickjs_engine 0.1.7.",
+      "1.5.2": "JavaScript SVG iOS platformā, Swift Package Manager un Android Gradle Plugin 9.",
+      "1.5.1": "Procentuālie garumi un objectBoundingBox efekti – precīzi kā pārlūkā.",
+      "1.5.0": "FullSVG inspektors Flutter DevTools vidē.",
+      "1.4.0": "Pilns grupu filtru atbalsts un ģeometriski precīzi transformāciju sākumpunkti.",
+      "1.2.0": "Viens patstāvīgs renderēšanas dzinējs statiskam un animētam SVG.",
+      "1.1.0": "JavaScript izpildvide SVG skriptiem un SVGator eksportiem.",
+      "1.0.0": "Pirmais publiskais laidiens."
+    },
+    "changelog": "Pilns izmaiņu žurnāls vietnē pub.dev"
+  },
+  "faq": {
+    "label": "BUJ",
+    "title": "Jautājumi, ko meklē visbiežāk.",
+    "items": [
+      {
+        "q": "Vai Flutter atbalsta animētu SVG?",
+        "a": "Standarta komplektācijā – nē. Flutter zīmē vektoru ceļus, bet SVG animācijai vajadzīga izpildvide, kas apstrādā SMIL, CSS @keyframes un vērtību interpolāciju. full_svg_flutter pievieno šo izpildvidi kā parastu Dart pakotni – bez natīva renderēšanas koda un bez WebView."
+      },
+      {
+        "q": "Vai flutter_svg atbalsta animāciju?",
+        "a": "Nē. flutter_svg renderē statisku SVG un ignorē SMIL un CSS animācijas. full_svg_flutter saglabā to pašu SvgPicture API statiskajiem izsaukumiem un pievieno FSvgPicture, kas atskaņo animētus failus."
+      },
+      {
+        "q": "Kā Flutter lietotnē atskaņot animētu SVG?",
+        "a": "Pievienojiet full_svg_flutter un renderējiet failu ar FSvgPicture.asset('assets/animation.svg'). Logrīks atrod animācijas pazīmes un atskaņo animāciju. Atskaņošanai, pauzei, pārtīšanai un ātruma maiņai izmantojiet AnimatedSvgPicture ar AnimatedSvgController."
+      },
+      {
+        "q": "Vai Flutter lietotnē var izmantot SVGator animācijas?",
+        "a": "Jā, abos eksporta režīmos. SMIL un CSS eksporti darbojas iebūvētajā animācijas dzinējā. JavaScript eksporti izpilda savu oriģinālo atskaņotāja skriptu iekļautajā QuickJS dzinējā platformās Android, iOS, macOS, Windows un Linux."
+      },
+      {
+        "q": "Vai to var vienkārši ielikt flutter_svg vietā?",
+        "a": "Statiskam SVG – jā: SvgPicture, ColorMapper, SvgTheme un ielādētāji saglabā flutter_svg signatūras, tāpēc parasti mainās tikai imports. Animētiem failiem izmantojiet FSvgPicture."
+      },
+      {
+        "q": "Vai tā izmanto WebView vai platformas skatus?",
+        "a": "Nē. Visu zīmē pats Flutter uz sava audekla ar Skia vai Impeller, tāpēc SVG kompozīcijā, apgriešanā, ritināšanā un transformācijās uzvedas kā jebkurš cits logrīks."
+      },
+      {
+        "q": "Vai animēts SVG var aizstāt Lottie vai Rive?",
+        "a": "Ja resurss jau ir SVG, tad jā: konvertēšanas solis izpaliek, un paliek viens avota fails. Ja komanda animācijas veido Lottie vai Rive, šie atskaņotāji joprojām ir dabiskā izvēle."
+      },
+      {
+        "q": "Kuras platformas tiek atbalstītas?",
+        "a": "Android, iOS, macOS, Windows, Linux un tīmeklis – gan ar dart2js, gan ar Wasm. Tīmeklī SVG skripti tiek izlaisti, saspiesti WOFF un WOFF2 fonti netiek dekodēti un file:// nav pieejams. Viss pārējais tiek renderēts un animēts."
+      },
+      {
+        "q": "Vai SVG animāciju var pauzēt, pārtīt vai mainīt tās ātrumu?",
+        "a": "Jā. AnimatedSvgController piedāvā metodes pause, resume, seek, restart, setPlaybackRate, reverse un switchToView un paziņo klausītājiem, kad mainās stāvoklis."
+      },
+      {
+        "q": "Vai tā ir pietiekami ātra sarakstiem un ritināšanai?",
+        "a": "Statiski SVG tiek uzzīmēti vienreiz un ir ietverti pārzīmēšanas robežā (repaint boundary), tāpēc ikonu saraksts ritināšanas laikā netiek pārzīmēts. Animēti SVG tiek pārzīmēti katrā kadrā, tāpēc garas filtru ķēdes un simtiem animētu elementu lēnās ierīcēs patērē kadra laiku. Repozitorijā ir veiktspējas testi ikonu režģiem, ritināšanai un animācijas kadru stabilitātei."
+      },
+      {
+        "q": "Kuras SVG iespējas netiek atbalstītas?",
+        "a": "Netiek atbalstīti: foreignObject saturs, SMIL laika norādes ar wallclock(), CSS mediju vaicājumi pēc izmēra vai krāsu shēmas, kā arī skriptos pārlūka API ārpus SVG DOM, piemēram, izkārtojums vai tīkls. Sīkāk tas aprakstīts repozitorija lapā par ierobežojumiem."
+      },
+      {
+        "q": "Kas uztur full_svg_flutter?",
+        "a": "Deniss Nadejs, Engineering Manager un Flutter inženieris. Pakotne tiek izplatīta ar MIT licenci, un to publicē verificēts pub.dev izdevējs denisnadey.com; vietnē GitHub laipni gaidīti problēmu ziņojumi un pull request."
+      }
+    ]
+  },
+  "author": {
+    "label": "Kas to veido",
+    "title": "Izstrādājis Deniss Nadejs.",
+    "body": "Deniss ir Engineering Manager un praktizējošs Flutter inženieris. Viņš sāka veidot full_svg_flutter pēc tam, kad pārāk daudz animētu resursu nācās konvertēt, pārvērst statiskos attēlos vai pavisam atmest, un uztur to kopā ar quickjs_engine un woff2. Lielākā daļa laidienu top, balstoties uz kopienas problēmu ziņojumiem un pull request.",
+    "about": "Par Denisu",
+    "contact": "Sadarboties ar Denisu",
+    "publisher": "Verificēts izdevējs vietnē pub.dev"
+  },
+  "related": {
+    "label": "Radās līdztekus",
+    "title": "Divas pakotnes, kas izauga no dzinēja."
+  },
+  "guide": {
+    "kicker": {
+      "docs": "Ceļvedis",
+      "internals": "Dzinēja uzbūve",
+      "compare": "Salīdzinājums"
+    },
+    "allGuides": "Visi ceļveži",
+    "onThisPage": "Šajā lapā",
+    "previous": "Iepriekšējais",
+    "next": "Nākamais",
+    "updated": "Atjaunināts: {date}",
+    "minutes": "{minutes} min lasīšanai",
+    "version": "Rakstīts versijai full_svg_flutter {version}",
+    "issue": "Pamanījāt nepilnību vai renderēšanas atšķirību? Atveriet problēmas ziņojumu",
+    "overview": "full_svg_flutter pārskats"
+  },
+  "figures": {
+    "once": "Vienreiz katram dokumentam",
+    "everyFrame": "Katrā kadrā",
+    "nextVsync": "nākamais vsync",
+    "scriptOnly": "tikai ar <script>",
+    "none": "nav",
+    "found": "atrasti",
+    "swap": "pārslēdzas pie t = 0.5",
+    "content": "Saturs",
+    "mask": "Maska · spilgtums",
+    "result": "Rezultāts",
+    "output": "Izvade",
+    "theElement": "pats elements",
+    "primitives": "filtru primitīvi",
+    "click": "klikšķis",
+    "repeat": "{n}. atkārtojums",
+    "textOnPath": "teksts seko līknei glifu pa glifam"
+  },
+  "cta": {
+    "explore": "Iepazīt full_svg_flutter",
+    "docs": "Pilna dokumentācija un padziļināti apskati"
+  }
+}

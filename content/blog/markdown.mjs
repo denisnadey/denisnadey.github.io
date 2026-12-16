@@ -2,8 +2,10 @@
 // `scripts/check-blog.mjs`, and the Node tests all share one parser.
 //
 // Blocks: paragraphs (a single newline is a line break, as in LinkedIn posts), `##` and `###`
-// headings, `- ` and `1. ` lists, `> ` quotes, `---` rules, ``` code fences, and ```flow step
-// diagrams (one step per line). Inline: `code`, **strong**, *emphasis*, and [text](target).
+// headings (`{#id}` at the end pins the anchor), `- ` and `1. ` lists, `> ` quotes, `---` rules, ``` code fences, ```flow step
+// diagrams (one step per line), `| a | b |` tables with a `|---|` separator row, and ```figure-<name>
+// fences that place a named illustration with the fence text as its caption.
+// Inline: `code`, **strong**, *emphasis*, and [text](target).
 // Underscores never mean emphasis, so snake_case package names such as full_svg_flutter stay intact.
 
 const fenceOpen = /^```\s*([\w-]*)\s*$/;
@@ -13,7 +15,41 @@ const ruleLine = /^-{3,}\s*$/;
 const bulletLine = /^[-*]\s+(.*)$/;
 const orderedLine = /^\d+[.)]\s+(.*)$/;
 const quoteLine = /^>\s?(.*)$/;
-const escapable = /[\\`*_[\]()#>!-]/;
+const tableLine = /^\|.*\|\s*$/;
+const tableSeparator = /^\|(?:\s*:?-+:?\s*\|)+\s*$/;
+const escapable = /[\\`*_[\]()#>!|-]/;
+
+/** Cells of one `| a | b |` row. Pipes inside code spans and escaped pipes stay in the cell. */
+function splitRow(line) {
+  const inner = line.trim().replace(/^\|/, "").replace(/\|\s*$/, "");
+  const cells = [];
+  let cell = "";
+  let inCode = false;
+  for (let index = 0; index < inner.length; index += 1) {
+    const char = inner[index];
+    if (char === "\\" && inner[index + 1] === "|") {
+      cell += "\\|";
+      index += 1;
+      continue;
+    }
+    if (char === "`") inCode = !inCode;
+    if (char === "|" && !inCode) {
+      cells.push(cell.trim());
+      cell = "";
+      continue;
+    }
+    cell += char;
+  }
+  cells.push(cell.trim());
+  return cells;
+}
+
+function alignOf(cell) {
+  const value = cell.trim();
+  if (value.startsWith(":") && value.endsWith(":")) return "center";
+  if (value.endsWith(":")) return "right";
+  return null;
+}
 
 /** Split a `---` front matter block from the body. Values may be bare or JSON-quoted strings. */
 export function parseFrontmatter(source) {
@@ -71,6 +107,7 @@ export function parseBlocks(body) {
       }
       const lang = fence[1].toLowerCase();
       if (lang === "flow") blocks.push({ type: "flow", steps: content.map((step) => step.trim()).filter(Boolean).map((step) => parseInline(step)) });
+      else if (lang.startsWith("figure-")) blocks.push({ type: "figure", name: lang.slice("figure-".length), caption: parseInline(content.map((part) => part.trim()).filter(Boolean).join(" ")) });
       else blocks.push({ type: "code", lang, value: content.join("\n") });
       continue;
     }
@@ -78,14 +115,31 @@ export function parseBlocks(body) {
       flush();
       continue;
     }
+    if (tableLine.test(line) && tableSeparator.test(lines[index + 1] ?? "")) {
+      flush();
+      const head = splitRow(line);
+      const align = splitRow(lines[index + 1]).map(alignOf);
+      const rows = [];
+      index += 2;
+      while (index < lines.length && tableLine.test(lines[index])) {
+        const cells = splitRow(lines[index]);
+        rows.push(head.map((_, column) => parseInline(cells[column] ?? "")));
+        index += 1;
+      }
+      index -= 1;
+      blocks.push({ type: "table", head: head.map((cell) => parseInline(cell)), align: head.map((_, column) => align[column] ?? null), rows });
+      continue;
+    }
     const heading = line.match(headingLine);
     if (heading) {
       flush();
-      const children = parseInline(heading[2]);
-      const base = slugify(plainText(children));
+      // `## Title {#anchor}` pins the anchor, so links and translations share it.
+      const pinned = heading[2].match(/^(.*?)\s*\{#([a-z0-9-]+)\}$/);
+      const children = parseInline(pinned ? pinned[1] : heading[2]);
+      const base = pinned ? pinned[2] : slugify(plainText(children));
       const seen = usedIds.get(base) ?? 0;
       usedIds.set(base, seen + 1);
-      blocks.push({ type: "heading", level: heading[1].length, children, id: seen ? `${base}-${seen + 1}` : base });
+      blocks.push({ type: "heading", level: heading[1].length, children, id: seen ? `${base}-${seen + 1}` : base, ...(pinned ? { pinned: true } : {}) });
       continue;
     }
     if (ruleLine.test(line)) {
@@ -228,6 +282,8 @@ export function documentText(blocks) {
     if (block.type === "paragraph" || block.type === "heading") return plainText(block.children);
     if (block.type === "list") return block.items.map((item) => plainText(item)).join("\n");
     if (block.type === "flow") return block.steps.map((step) => plainText(step)).join("\n");
+    if (block.type === "figure") return plainText(block.caption);
+    if (block.type === "table") return [block.head, ...block.rows].map((row) => row.map((cell) => plainText(cell)).join(" · ")).join("\n");
     if (block.type === "quote") return documentText(block.children);
     return "";
   }).filter(Boolean).join("\n");

@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { listPostSlugs } from "../scripts/check-blog.mjs";
+import { listGuideSlugs } from "../scripts/check-fsf.mjs";
 
 const workerUrl = new URL("../dist/server/index.js", import.meta.url);
 workerUrl.searchParams.set("test", `${process.pid}-${Date.now()}`);
@@ -11,7 +12,8 @@ const ctx = { waitUntil() {}, passThroughOnException() {} };
 const locales = ["en", "ru", "de", "fr", "es", "it", "pl", "pt", "lv", "ka", "ar"];
 const postSlugs = await listPostSlugs();
 const linkedinPosts = ["figma-motion-to-flutter", "figma-motion-flutter-shorter-pipeline", "my-own-corner-of-the-internet", "woff2-for-flutter", "full-svg-flutter-scripts-svgator", "next-chapter"];
-const pages = ["", "/work", "/open-source", "/services", "/experience", "/about", "/contact", "/docs", "/blog", ...postSlugs.map((slug) => `/blog/${slug}`)];
+const guideSlugs = await listGuideSlugs();
+const pages = ["", "/work", "/open-source", "/services", "/experience", "/about", "/contact", "/docs", "/blog", ...postSlugs.map((slug) => `/blog/${slug}`), "/full-svg-flutter", ...guideSlugs.map((slug) => `/full-svg-flutter/${slug}`)];
 const bareInternalLink = /href="\/[a-z]{2}(?:\/[a-z0-9-]+)*"/;
 const botUserAgent = "Mozilla/5.0 (compatible; bingbot/2.0; +http://www.bing.com/bingbot.htm)";
 
@@ -68,7 +70,7 @@ test("renders every required locale and public page with canonical links and no 
       assert.match(html, new RegExp(`<html[^>]+lang="${locale}"`, "i"), path);
       assert.equal((html.match(/<h1\b/gi) ?? []).length, 1, `${path} should have one H1`);
       assert.match(html, new RegExp(`rel="canonical" href="https://denisnadey\\.com${path.replace(/\//g, "\\/")}"`), `${path} canonical must match the served URL`);
-      assert.match(html, /<meta property="og:image" content="https:\/\/denisnadey\.com\/og-image\.jpg"/, `${path} must carry a share image`);
+      assert.match(html, /<meta property="og:image" content="https:\/\/denisnadey\.com\/og-(?:image|full-svg-flutter)\.jpg"/, `${path} must carry a share image`);
       assert.match(html, /<title>[^<]*Nadey|<title>[^<]*Nadej|<title>[^<]*Надей|<title>[^<]*Надея|<title>[^<]*Надеем|<title>[^<]*ნადეი|<title>[^<]*نادي/, `${path} title must carry the brand`);
       const bare = html.match(bareInternalLink);
       assert.equal(bare, null, `${path} has an internal link without trailing slash: ${bare?.[0]}`);

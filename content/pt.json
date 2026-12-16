@@ -172,18 +172,18 @@
   "openSource": {
     "title": "Uma mentalidade de motor de navegador, levada ao SVG no Flutter.",
     "intro": "Denis criou e mantém o full_svg_flutter, um runtime de renderização autônomo para times que precisam que assets SVG existentes continuem sendo SVG dentro do Flutter.",
-    "versionLabel": "Snapshot público · 7 out 2026",
+    "versionLabel": "Snapshot público · 16 dez 2026",
     "proof": [
       {
-        "value": "1.5.2",
+        "value": "1.6.1",
         "label": "release atual"
       },
       {
-        "value": "140",
+        "value": "160",
         "label": "pub points"
       },
       {
-        "value": "17",
+        "value": "21",
         "label": "versões públicas"
       },
       {
@@ -204,7 +204,7 @@
       "Texto rico, textPath, bidi/RTL e metadados de acessibilidade",
       "JavaScript inline e exportações do SVGator",
       "Migração da API estática compatível com flutter_svg",
-      "Android, iOS, macOS, Windows e Linux"
+      "Android, iOS, macOS, Windows, Linux e a web"
     ],
     "migrationTitle": "Um caminho de migração prático",
     "migrationBody": "O uso estático existente de SvgPicture muitas vezes migra com uma simples troca de import. FSvgPicture detecta automaticamente marcadores de animação, e AnimatedSvgController adiciona pausa, seek, velocidade, direção e controle de views do SVG quando o produto precisa.",
